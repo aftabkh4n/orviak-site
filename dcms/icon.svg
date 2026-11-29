@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
+
+  <!-- Outer Safe Zone Ring -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.2" stroke-dasharray="6 6"/>
+
+  <!-- Shield Base (Safe Zone Centered) -->
+  <g filter="url(#shadow)">
+    <!-- Document / Shield Emblem -->
+    <path d="M256 100 C 310 130, 360 135, 380 145 C 380 265, 330 355, 256 395 C 182 355, 132 265, 132 145 C 152 135, 202 130, 256 100 Z"
+          fill="url(#shieldGrad)" />
+    
+    <!-- Inner Emblem Contour -->
+    <path d="M256 122 C 298 147, 340 152, 358 160 C 358 258, 316 333, 256 368 C 196 333, 154 258, 154 160 C 172 152, 214 147, 256 122 Z"
+          fill="#0f172a" fill-opacity="0.2" />
+
+    <!-- Document Lines / Delegation Symbol -->
+    <rect x="206" y="190" width="100" height="12" rx="6" fill="#ffffff" />
+    <rect x="206" y="218" width="70" height="12" rx="6" fill="#93c5fd" />
+    <rect x="206" y="246" width="85" height="12" rx="6" fill="#93c5fd" />
+
+    <!-- Checkmark / Mobile Notification Node -->
+    <circle cx="316" cy="290" r="34" fill="#10b981" />
+    <path d="M304 290 L 312 298 L 328 282" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

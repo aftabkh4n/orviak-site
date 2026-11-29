@@ -8,6 +8,7 @@ Source for [orviak.com](https://orviak.com), the website of Orviak, an AI and so
 | --- | --- |
 | `index.html` | The whole site: one self-contained page (HTML, CSS and a little JavaScript) |
 | `404.html` | Page shown for unknown URLs |
+| `dcms/` | DCMS live demo (built output of the delegation-system app, served at `/dcms/`) |
 | `CNAME` | Tells GitHub Pages to serve the site at `orviak.com` |
 | `robots.txt`, `sitemap.xml` | Search engine hints |
 | `.nojekyll` | Serves the files as they are, with no Jekyll build |
