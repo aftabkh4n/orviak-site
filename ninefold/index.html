@@ -211,6 +211,19 @@ details.fold summary:hover{color:var(--ink)}
 .mini button{display:inline-flex; gap:8px; align-items:center; min-height:40px; border-radius:12px; font-size:13.5px}
 .mini button em{font-style:normal; font-family:var(--mono); font-size:12.5px}
 .mini button.pos em{color:#86EFAC} .mini button.neg em{color:#FCA5A5} .mini button.neu em{color:var(--muted)}
+.rankwrap{display:flex; flex-direction:column; gap:10px}
+.rank{display:grid; grid-template-columns:minmax(0,1fr); gap:10px}
+@media (min-width:560px){.rank{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1200px){.rank{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rk{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:4px 12px; align-items:center; text-align:left; width:100%; padding:12px 14px; border-radius:16px; background:rgba(255,255,255,0.05); border:1px solid rgba(74,222,128,0.28); font-family:var(--body); font-weight:400; color:var(--ink)}
+.rk:hover{border-color:rgba(74,222,128,0.6); background:rgba(74,222,128,0.08)}
+.rk[aria-pressed="true"]{border-color:#4ADE80; box-shadow:0 0 0 1px #4ADE80 inset}
+.rk .no{grid-row:span 2; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-weight:700; font-size:14px; color:#04121A; background-image:var(--grad)}
+.rk b{font-family:var(--display); font-size:16.5px; letter-spacing:-.01em; overflow-wrap:anywhere}
+.rk em{font-style:normal; font-family:var(--mono); font-size:15px; color:#86EFAC; font-weight:700}
+.rk span.why{grid-column:2/4; font-size:12.5px; color:var(--muted); line-height:1.45}
+.rk .home{font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:var(--gold); margin-left:6px}
+#rankHard button{display:inline; min-height:0; padding:0; border:0; background:none; color:#FCA5A5; font-family:inherit; font-size:inherit; font-weight:600; text-decoration:underline; cursor:pointer}
 /* tablet: tab bar moves to the top, panels pair up */
 @media (min-width:760px){
   .shell{padding:22px 24px 40px; gap:20px}
@@ -355,6 +368,12 @@ details.fold summary:hover{color:var(--ink)}
       <div class="maphead">
         <h2>Thinking of moving?</h2>
         <label for="moveTo" class="mapsearch">Which country, or city, are you considering?<div class="ac"><input id="moveTo" type="text" role="combobox" aria-expanded="false" aria-controls="moveToList" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a country, e.g. Portugal"><ul id="moveToList" class="aclist" role="listbox" hidden></ul></div></label>
+      </div>
+      <div class="rankwrap">
+        <h3>Best countries for you</h3>
+        <p class="note" id="rankNote"></p>
+        <div class="rank" id="rankList"></div>
+        <p class="note" id="rankHard"></p>
       </div>
       <div class="recent" id="moveRecent"></div>
       <div id="moveOut"></div>
@@ -25179,10 +25198,11 @@ function evalMove(s,target){
 function moveName(t){return t.kind==='country'?t.n:t.n+(t.cc?', '+country(t.cc):'');}
 function renderMove(){
   const out=$('moveOut'),rec=$('moveRecent');const list=(ST.moves||[]);
+  renderRank();
   rec.innerHTML=list.length?'<span>Recent:</span>'+list.map((t,i)=>`<button type="button" data-mv="${i}">${esc(moveName(t))}</button>`).join(''):'';
   if(!lastSky)return;
   const t=list[0];
-  if(!t){const sug=BEST.slice(0,3).map(x=>x.c);out.innerHTML=`<div class="empty">Type a country above and Ninefold will compare it with ${esc(ST.h.n)}: overall, then for career, you personally, relationships and home. ${sug.length?'Strong matches in your chart include '+sug.map(c=>esc(country(c.cc)||c.n)).filter((v,i,a)=>a.indexOf(v)===i).join(', ')+'.':''}</div>`;return;}
+  if(!t){const sug=BEST.slice(0,3).map(x=>x.c);out.innerHTML=`<div class="empty">Tap a country above, or type any country or city, and Ninefold will compare it with ${esc(ST.h.n)}: overall, then for career, you personally, relationships and home.</div>`;return;}
   const E=evalMove(lastSky,t);if(!E){out.innerHTML='<div class="empty">No cities found for that place.</div>';return;}
   const nm=esc(moveName(t)),hn=esc(ST.h.n);
   const head=E.verdict==='pos'?`${nm} looks better for you than ${hn}`:E.verdict==='neg'?`${nm} looks harder for you than ${hn}`:`${nm} reads about the same as ${hn}`;
@@ -25207,6 +25227,28 @@ ${E.rows.length>1?`<div class="two"><div><h3>Best cities for you there</h3><div 
 }
 function setMove(t){const k=t.kind==='country'?'c:'+t.cc:'p:'+t.lat+','+t.lon;ST.moves=[t,...(ST.moves||[]).filter(x=>(x.kind==='country'?'c:'+x.cc:'p:'+x.lat+','+x.lon)!==k)].slice(0,5);saveState();renderMove();
   if(t.kind!=='country'){PICK={...t};renderPick();flyTo(t.lat,t.lon,5);}else{const c=places().find(q=>q.cc===t.cc);if(c){flyTo(c.lat,c.lon,3);}}}
+let RANK=[];
+const AREA_SHORT={MC:'career',ASC:'you personally',DSC:'relationships',IC:'home and family'};
+function rankCountries(s){
+  const by=new Map();
+  for(const q of places()){if(!q.cc)continue;let L=by.get(q.cc);if(!L){L=[];by.set(q.cc,L);}if(L.length<30)L.push(q);}
+  const out=[];
+  for(const [cc,L] of by){if(L.length<5)continue;
+    const rows=L.map(c=>({c,r:cityLines(s,c.lat,c.lon)})),sorted=[...rows].sort((a,b)=>b.r.score-a.r.score);
+    const avg=rows.reduce((a,x)=>a+x.r.score,0)/rows.length,top=sorted.slice(0,3),topAvg=top.reduce((a,x)=>a+x.r.score,0)/top.length;
+    const area={MC:0,ASC:0,DSC:0,IC:0};let bestHit=null;
+    for(const x of rows)for(const h of x.r.hits){area[h.angle]+=h.score;if(h.score>0&&(!bestHit||h.score>bestHit.h.score))bestHit={c:x.c,h};}
+    const strong=Object.entries(area).filter(([,v])=>v>0.8).sort((a,b)=>b[1]-a[1]).map(([k])=>AREA_SHORT[k]);
+    out.push({cc,n:country(cc),score:(avg+topAvg)/2,best:sorted[0],bestHit,strong,count:rows.length});}
+  return out.sort((a,b)=>b.score-a.score);
+}
+function renderRank(){
+  const top=RANK.slice(0,6),cur=(ST.moves||[])[0],hc=ST.h.cc;
+  $('rankNote').textContent=`Every country with at least five large cities, ranked by your birth chart (${RANK.length} countries). Tap one to compare it with ${ST.h.n}.`;
+  $('rankList').innerHTML=top.map((x,i)=>`<button type="button" class="rk" data-cc="${x.cc}" aria-pressed="${!!(cur&&cur.kind==='country'&&cur.cc===x.cc)}"><span class="no">${i+1}</span><b>${esc(x.n)}${x.cc===hc?'<span class="home">YOU LIVE HERE</span>':''}</b><em>${x.score>0?'+':''}${x.score.toFixed(1)}</em><span class="why">${x.strong.length?'Strong for '+x.strong.slice(0,2).join(' and ')+'. ':''}${x.bestHit?`<span style="color:${PCLR[x.bestHit.h.planet]}">${GLYPH[x.bestHit.h.planet]}</span> ${x.bestHit.h.planet} ${ANAME[x.bestHit.h.angle]} near ${esc(x.bestHit.c.n)}.`:''} Best city: ${esc(x.best.c.n)}.</span></button>`).join('');
+  const hard=RANK.slice(-3).reverse();
+  $('rankHard').innerHTML=hard.length?'Hardest for you: '+hard.map(x=>`<button type="button" data-cc="${x.cc}">${esc(x.n)}</button> (${x.score.toFixed(1)})`).join(', ')+'.':'';
+}
 function lineSet(s){
   const L=[];
   for(const p of PORDER){const b=s.bodies[p];if(!b)continue;
@@ -25271,7 +25313,7 @@ function drawPeople(){
   const rows=[['Ascendant',an.asc],...Object.entries(s.bodies).map(([k,b])=>[k,b.lon])];
   for(const [k,lon] of rows)h+=`<tr><td>${k}</td><td>${fmtLon(lon)}</td><td>${fmtLon(lon-s.ayan)}</td></tr>`;
   $('skyTable').innerHTML=h;
-  LINES=lineSet(s);computeMatches(s);renderAround(s);renderTabs();renderMove();
+  LINES=lineSet(s);computeMatches(s);RANK=rankCountries(s);renderAround(s);renderTabs();renderMove();
   renderPick();drawMap();
   // colours
   const moonSid=n360(s.bodies.Moon.lon-s.ayan),ms_=signOf(moonSid),ml=LORD[ms_],nk=Math.floor(moonSid/(360/27)),nl=NAKLORD[nk%9];
@@ -25397,6 +25439,8 @@ function init(){
   attach('addCity',q=>{PICK={...q};HILITE=null;renderLineInfo();renderPick();flyTo(q.lat,q.lon,5);});
   loadShow();renderToggles();wireMap();
   attach('moveTo',q=>{const t=q.kind==='country'?{kind:'country',cc:q.cc,n:q.n}:{n:q.n,cc:q.cc,a:q.a,lat:q.lat,lon:q.lon,tz:q.tz};setMove(t);},searchMove);
+  for(const id of ['rankList','rankHard'])$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-cc]');if(!b)return;const x=RANK.find(r=>r.cc===b.dataset.cc);if(!x)return;
+    setMove({kind:'country',cc:x.cc,n:x.n});$('moveTo').value=x.n;$('moveOut').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});});
   $('moveRecent').addEventListener('click',e=>{const b=e.target.closest('button[data-mv]');if(!b)return;const t=ST.moves[+b.dataset.mv];if(t)setMove(t);$('moveTo').value=moveName(t);});
   $('moveOut').addEventListener('click',e=>{const b=e.target.closest('button[data-show]');if(!b)return;const [la,lo]=b.dataset.show.split(',').map(Number);const c=places().find(q=>q.lat===la&&q.lon===lo);
     if(c){PICK={...c};HILITE=null;renderLineInfo();renderPick();}flyTo(la,lo,5);$('mapCard').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
