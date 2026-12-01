@@ -238,6 +238,32 @@ details.fold summary:hover{color:var(--ink)}
 .srcnote{display:flex; flex-direction:column; gap:8px; padding:4px 0 8px}
 .srcnote ul{margin:0; padding-left:18px; display:flex; flex-direction:column; gap:4px}
 .srcnote a{color:var(--ink)}
+.allround{display:flex; flex-direction:column; gap:14px}
+.ar-hero{position:relative; overflow:hidden; display:grid; grid-template-columns:minmax(0,1fr); gap:18px; padding:20px; border-radius:22px; border:1px solid transparent; background:linear-gradient(rgba(8,13,32,0.92),rgba(8,13,32,0.92)) padding-box, var(--grad) border-box; box-shadow:0 0 70px rgba(34,211,238,0.18)}
+@media (min-width:900px){.ar-hero{grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr)}}
+.ar-hero .eyebrow{font-family:var(--mono); font-size:11.5px; letter-spacing:.12em; color:#86EFAC; text-transform:uppercase}
+.ar-hero h3.big2{font-family:var(--display); font-size:clamp(30px,4vw,44px); line-height:1.05; letter-spacing:-.03em; color:var(--ink); text-transform:none; margin:6px 0 8px}
+.ar-score{display:flex; align-items:baseline; gap:10px; font-family:var(--mono)}
+.ar-score b{font-size:40px; background-image:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.ar-score span{color:var(--muted); font-size:13px}
+.ar-left{display:flex; flex-direction:column; gap:10px}
+.ar-left p{font-size:14.5px; color:var(--muted)}
+.ar-left .btnrow{margin-top:4px}
+.dims{display:flex; flex-direction:column; gap:9px}
+.dim{display:grid; grid-template-columns:118px minmax(0,1fr) 46px; gap:10px; align-items:center; font-size:13px}
+.dim .lab{color:var(--ink); font-weight:600}
+.dim .lab small{display:block; font-weight:400; color:var(--muted); font-size:11px; line-height:1.3}
+.dim .bar{height:9px; border-radius:99px; background:rgba(255,255,255,0.08); overflow:hidden}
+.dim .bar i{display:block; height:100%; border-radius:99px; background-image:var(--grad)}
+.dim .bar i.lo{background:#F87171} .dim .bar i.mid{background:#FBBF24}
+.dim .val{font-family:var(--mono); font-size:12.5px; text-align:right; color:var(--muted)}
+.dim.na .bar{background:repeating-linear-gradient(90deg,rgba(255,255,255,0.08) 0 6px,transparent 6px 10px)}
+.runners{display:grid; grid-template-columns:minmax(0,1fr); gap:10px}
+@media (min-width:760px){.runners{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.runner{display:flex; justify-content:space-between; align-items:center; gap:10px; text-align:left; width:100%; padding:12px 14px; border-radius:14px; background:rgba(255,255,255,0.05); border:1px solid var(--line); font-family:var(--body); color:var(--ink)}
+.runner b{font-family:var(--display); font-size:15.5px}
+.runner small{display:block; color:var(--muted); font-size:12px; font-weight:400}
+.runner em{font-style:normal; font-family:var(--mono); font-weight:700; color:#86EFAC}
 /* tablet: tab bar moves to the top, panels pair up */
 @media (min-width:760px){
   .shell{padding:22px 24px 40px; gap:20px}
@@ -383,6 +409,7 @@ details.fold summary:hover{color:var(--ink)}
         <h2>Thinking of moving?</h2>
         <label for="moveTo" class="mapsearch">Which country, or city, are you considering?<div class="ac"><input id="moveTo" type="text" role="combobox" aria-expanded="false" aria-controls="moveToList" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a country, e.g. Portugal"><ul id="moveToList" class="aclist" role="listbox" hidden></ul></div></label>
       </div>
+      <div class="allround" id="allround"></div>
       <div class="rankwrap">
         <div class="maphead">
           <h3>Best countries for you</h3>
@@ -398,7 +425,7 @@ details.fold summary:hover{color:var(--ink)}
       <div class="recent" id="moveRecent"></div>
       <div id="moveOut"></div>
       <details class="fold"><summary>Where the safety and family-move data comes from</summary>
-        <div class="note srcnote"><p>Safety levels are the US State Department's travel advisories, read on 1 December 2026. They are written for US citizens, but they are the most complete, regularly updated public scale for every country. Family-move notes summarise each country's main skilled-work routes as of 1 December 2026. They depend on your passport, job and salary, and rules change often, so check the official immigration website before you decide. Countries without a note are left out of "Realistic for a family".</p><ul><li><a href="https://travel.state.gov/en/international-travel/travel-advisories.html" target="_blank" rel="noopener">US State Department travel advisories</a></li><li><a href="https://political.org/2026/10/26/state-department-updates-travel-advisories-for-13-middle-east-countries-as-houthi-attacks-intensify/" target="_blank" rel="noopener">State Department updates advisories for 13 Middle East countries (Oct 2026)</a></li><li><a href="https://www.arbeitsagentur.de/vor-ort/zav/working-and-living-in-germany/iss-en/issue-03-2026/blue-card" target="_blank" rel="noopener">EU Blue Card, Federal Employment Agency</a></li><li><a href="https://ind.nl/en/documents/01-2026/business-newsletter-18-december-2025.pdf" target="_blank" rel="noopener">IND business newsletter, 18 Dec 2025</a></li><li><a href="https://www.lewissilkin.com/en-ie/insights/2026/01/12/whats-happening-in-irish-immigration-law-in-2026" target="_blank" rel="noopener">What's happening in Irish immigration law in 2026, Lewis Silkin</a></li><li><a href="https://www.immigration.govt.nz/about-us/news-centre/further-changes-to-the-skilled-migrant-category-to-come-into-effect-in-august-2026" target="_blank" rel="noopener">Skilled Migrant Category changes, Immigration New Zealand</a></li><li><a href="https://www.mdec.my/expats/announcement/additional-information-on-the-revised-employment-pass-ep-framework" target="_blank" rel="noopener">Revised Employment Pass framework, MDEC</a></li><li><a href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/immigration-system/levels.html" target="_blank" rel="noopener">Canada's immigration levels, IRCC</a></li><li><a href="https://www.morganlewis.com/pubs/2026/11/uk-immigration-updates-earned-settlement-reforms-and-budget-immigration-measures" target="_blank" rel="noopener">UK earned settlement reforms, Morgan Lewis (Nov 2026)</a></li><li><a href="https://www.mondaq.com/australia/work-visas/1786450/federal-budget-2026-27-what-it-means-for-australian-immigration" target="_blank" rel="noopener">Federal Budget 2026–27 and immigration, Mondaq</a></li><li><a href="https://www.mom.gov.sg/passes-and-permits/dependants-pass/eligibility" target="_blank" rel="noopener">Dependant's Pass eligibility, Ministry of Manpower</a></li><li><a href="https://www.globalcitizensolutions.com/portugal-residency-law-changes/" target="_blank" rel="noopener">Portugal residency law changes, Global Citizen Solutions</a></li></ul></div>
+        <div class="note srcnote"><p>Safety levels are the US State Department's travel advisories, read on 1 December 2026. They are written for US citizens, but they are the most complete, regularly updated public scale for every country. Family-move notes summarise each country's main skilled-work routes as of 1 December 2026. They depend on your passport, job and salary, and rules change often, so check the official immigration website before you decide. Countries without a note are left out of "Realistic for a family". For the all-round pick, living is the UN Human Development Index (health, education and income, 2023 data), work is the latest unemployment rate, and business is the World Bank's Business Ready score; where a source does not cover a country, that part is left out of its score rather than guessed.</p><ul><li><a href="https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Statistical_Annex_HDI_Table.pdf" target="_blank" rel="noopener">Human Development Report 2025, UNDP (HDI, 2023 data)</a></li><li><a href="https://zpravy.kurzy.cz/876619-euro-area-unemployment-at-6-4-1-10-2026/" target="_blank" rel="noopener">Eurostat unemployment, August 2026</a></li><li><a href="https://www.oecd.org/en/data/insights/statistical-releases/2026/09/unemployment-rates-updated-september-2026.html" target="_blank" rel="noopener">OECD unemployment rates, September 2026</a></li><li><a href="https://www.thestar.com.my/news/world/2026/11/18/britain039s-unemployment-rate-at-46-pct-in-q3" target="_blank" rel="noopener">ONS labour market, November 2026 (UK)</a></li><li><a href="https://www.interest.co.nz/economy/140940/new-zealand%E2%80%99s-jobless-rate-increased-57-september-quarter-174000-people-unemployed" target="_blank" rel="noopener">Stats NZ, September 2026 quarter</a></li><li><a href="https://theedgemalaysia.com/node/825315" target="_blank" rel="noopener">DOSM Malaysia, September 2026</a></li><li><a href="https://www.mom.gov.sg/newsroom/press-releases/2026/1030-labour-market-advance-release-3q-2026" target="_blank" rel="noopener">Ministry of Manpower Singapore, 3Q 2026</a></li><li><a href="https://www.economy.com/indicators/unemployment-rate" target="_blank" rel="noopener">Australia and Korea unemployment</a></li><li><a href="https://openknowledge.worldbank.org/entities/publication/a35eb0e7-328a-46a3-8713-ce8ef8a7c9e3" target="_blank" rel="noopener">World Bank Business Ready (B-READY) 2025</a></li><li><a href="https://travel.state.gov/en/international-travel/travel-advisories.html" target="_blank" rel="noopener">US State Department travel advisories</a></li><li><a href="https://political.org/2026/10/26/state-department-updates-travel-advisories-for-13-middle-east-countries-as-houthi-attacks-intensify/" target="_blank" rel="noopener">State Department updates advisories for 13 Middle East countries (Oct 2026)</a></li><li><a href="https://www.arbeitsagentur.de/vor-ort/zav/working-and-living-in-germany/iss-en/issue-03-2026/blue-card" target="_blank" rel="noopener">EU Blue Card, Federal Employment Agency</a></li><li><a href="https://ind.nl/en/documents/01-2026/business-newsletter-18-december-2025.pdf" target="_blank" rel="noopener">IND business newsletter, 18 Dec 2025</a></li><li><a href="https://www.lewissilkin.com/en-ie/insights/2026/01/12/whats-happening-in-irish-immigration-law-in-2026" target="_blank" rel="noopener">What's happening in Irish immigration law in 2026, Lewis Silkin</a></li><li><a href="https://www.immigration.govt.nz/about-us/news-centre/further-changes-to-the-skilled-migrant-category-to-come-into-effect-in-august-2026" target="_blank" rel="noopener">Skilled Migrant Category changes, Immigration New Zealand</a></li><li><a href="https://www.mdec.my/expats/announcement/additional-information-on-the-revised-employment-pass-ep-framework" target="_blank" rel="noopener">Revised Employment Pass framework, MDEC</a></li><li><a href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/immigration-system/levels.html" target="_blank" rel="noopener">Canada's immigration levels, IRCC</a></li><li><a href="https://www.morganlewis.com/pubs/2026/11/uk-immigration-updates-earned-settlement-reforms-and-budget-immigration-measures" target="_blank" rel="noopener">UK earned settlement reforms, Morgan Lewis (Nov 2026)</a></li><li><a href="https://www.mondaq.com/australia/work-visas/1786450/federal-budget-2026-27-what-it-means-for-australian-immigration" target="_blank" rel="noopener">Federal Budget 2026–27 and immigration, Mondaq</a></li><li><a href="https://www.mom.gov.sg/passes-and-permits/dependants-pass/eligibility" target="_blank" rel="noopener">Dependant's Pass eligibility, Ministry of Manpower</a></li><li><a href="https://www.globalcitizensolutions.com/portugal-residency-law-changes/" target="_blank" rel="noopener">Portugal residency law changes, Global Citizen Solutions</a></li></ul></div>
       </details>
     </div>
 
@@ -25221,7 +25248,7 @@ function evalMove(s,target){
 function moveName(t){return t.kind==='country'?t.n:t.n+(t.cc?', '+country(t.cc):'');}
 function renderMove(){
   const out=$('moveOut'),rec=$('moveRecent');const list=(ST.moves||[]);
-  renderRank();
+  renderRank();renderAllRound();
   rec.innerHTML=list.length?'<span>Recent:</span>'+list.map((t,i)=>`<button type="button" data-mv="${i}">${esc(moveName(t))}</button>`).join(''):'';
   if(!lastSky)return;
   const t=list[0];
@@ -25276,11 +25303,60 @@ function rankCountries(s){
   for(const [cc,L] of by){if(L.length<5)continue;
     const rows=L.map(c=>({c,r:cityLines(s,c.lat,c.lon)})),sorted=[...rows].sort((a,b)=>b.r.score-a.r.score);
     const avg=rows.reduce((a,x)=>a+x.r.score,0)/rows.length,top=sorted.slice(0,3),topAvg=top.reduce((a,x)=>a+x.r.score,0)/top.length;
-    const area={MC:0,ASC:0,DSC:0,IC:0};let bestHit=null;
-    for(const x of rows)for(const h of x.r.hits){area[h.angle]+=h.score;if(h.score>0&&(!bestHit||h.score>bestHit.h.score))bestHit={c:x.c,h};}
+    const area={MC:0,ASC:0,DSC:0,IC:0},amax={MC:-9,ASC:-9,DSC:-9,IC:-9};let bestHit=null;
+    for(const x of rows){const per={MC:0,ASC:0,DSC:0,IC:0};for(const h of x.r.hits){area[h.angle]+=h.score;per[h.angle]+=h.score;if(h.score>0&&(!bestHit||h.score>bestHit.h.score))bestHit={c:x.c,h};}for(const k in per)amax[k]=Math.max(amax[k],per[k]);}
+    const areaB={};for(const k in area)areaB[k]=(area[k]/rows.length+amax[k])/2;
     const strong=Object.entries(area).filter(([,v])=>v>0.8).sort((a,b)=>b[1]-a[1]).map(([k])=>AREA_SHORT[k]);
-    out.push({cc,n:country(cc),score:(avg+topAvg)/2,best:sorted[0],bestHit,strong,count:rows.length});}
+    out.push({cc,n:country(cc),score:(avg+topAvg)/2,best:sorted[0],bestHit,strong,count:rows.length,area:areaB});}
   return out.sort((a,b)=>b.score-a.score);
+}
+const LIFE={"hdi": {"DE": 0.959, "NL": 0.955, "IE": 0.949, "NZ": 0.938, "MY": 0.819, "CA": 0.939, "GB": 0.946, "AU": 0.958, "SG": 0.946, "JP": 0.925, "KR": 0.937, "PT": 0.89, "US": 0.938, "CH": 0.97, "NO": 0.97, "DK": 0.962, "AT": 0.93, "BE": 0.951, "CZ": 0.915, "EE": 0.905, "ES": 0.918, "FI": 0.948, "FR": 0.92, "IT": 0.915, "LT": 0.895, "LU": 0.922, "LV": 0.889, "PL": 0.906, "SE": 0.959, "SK": 0.88, "SI": 0.931, "HR": 0.889, "GR": 0.908, "MT": 0.924, "RO": 0.845, "BG": 0.845, "HU": 0.87, "AE": 0.94, "QA": 0.886, "SA": 0.9, "KW": 0.852, "BH": 0.899, "OM": 0.858}, "unemp": {"BE": [5.9, "Aug 2026"], "BG": [3.5, "Aug 2026"], "CZ": [3.2, "Aug 2026"], "DK": [5.9, "Aug 2026"], "DE": [4.0, "Aug 2026"], "EE": [8.0, "Aug 2026"], "IE": [5.0, "Aug 2026"], "GR": [7.4, "Aug 2026"], "ES": [10.0, "Aug 2026"], "FR": [8.2, "Aug 2026"], "HR": [4.3, "Aug 2026"], "IT": [6.2, "Aug 2026"], "LV": [7.3, "Aug 2026"], "LT": [6.1, "Aug 2026"], "LU": [7.3, "Aug 2026"], "HU": [4.7, "Aug 2026"], "MT": [3.4, "Aug 2026"], "NL": [4.0, "Aug 2026"], "AT": [6.7, "Aug 2026"], "PL": [3.4, "Aug 2026"], "PT": [5.7, "Aug 2026"], "RO": [6.4, "Aug 2026"], "SI": [3.4, "Aug 2026"], "SK": [5.7, "Aug 2026"], "FI": [10.3, "Aug 2026"], "SE": [8.7, "Aug 2026"], "NO": [4.5, "Aug 2026"], "US": [4.1, "Aug 2026"], "CA": [6.4, "Aug 2026"], "GB": [4.6, "Jul–Sep 2026"], "NZ": [5.7, "Jul–Sep 2026"], "MY": [2.9, "Sep 2026"], "SG": [2.0, "Sep 2026"], "AU": [4.4, "May 2026"], "KR": [2.5, "Oct 2026"]}, "bready": {"BE": 71.0, "BG": 70.0, "CA": 73.5, "HR": 73.7, "CZ": 73.9, "EE": 75.9, "GR": 69.3, "HU": 71.3, "IE": 72.5, "IT": 73.0, "KR": 78.2, "LV": 75.0, "MY": 65.7, "MT": 62.4, "NZ": 70.4, "PL": 70.3, "PT": 69.9, "RO": 70.2, "SG": 77.4, "SK": 72.3, "SI": 71.5, "ES": 73.6, "SE": 71.0, "GB": 74.1, "US": 73.2, "BH": 68.4}, "src": [["Human Development Report 2025, UNDP (HDI, 2023 data)", "https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Statistical_Annex_HDI_Table.pdf"], ["Eurostat unemployment, August 2026", "https://zpravy.kurzy.cz/876619-euro-area-unemployment-at-6-4-1-10-2026/"], ["OECD unemployment rates, September 2026", "https://www.oecd.org/en/data/insights/statistical-releases/2026/09/unemployment-rates-updated-september-2026.html"], ["ONS labour market, November 2026 (UK)", "https://www.thestar.com.my/news/world/2026/11/18/britain039s-unemployment-rate-at-46-pct-in-q3"], ["Stats NZ, September 2026 quarter", "https://www.interest.co.nz/economy/140940/new-zealand%E2%80%99s-jobless-rate-increased-57-september-quarter-174000-people-unemployed"], ["DOSM Malaysia, September 2026", "https://theedgemalaysia.com/node/825315"], ["Ministry of Manpower Singapore, 3Q 2026", "https://www.mom.gov.sg/newsroom/press-releases/2026/1030-labour-market-advance-release-3q-2026"], ["Australia and Korea unemployment", "https://www.economy.com/indicators/unemployment-rate"], ["World Bank Business Ready (B-READY) 2025", "https://openknowledge.worldbank.org/entities/publication/a35eb0e7-328a-46a3-8713-ce8ef8a7c9e3"]]};
+const clamp01=v=>Math.max(0,Math.min(100,v));
+const DIMS=[
+ ['career','Career','chart: overhead lines',1.5],
+ ['family','Family and home','chart: underfoot and partner lines',1.5],
+ ['person','Personality','chart: rising lines',1],
+ ['safety','Safety','US advisory level',1.5],
+ ['move','Moving with family','visa routes',1.5],
+ ['living','Living','UN Human Development Index',1],
+ ['work','Work','unemployment rate',1],
+ ['biz','Business','World Bank B-READY',1]];
+function dimScores(x){
+  const ch=v=>clamp01(50+v*14),A=x.area;
+  const sf=safeOf(x.cc),fm=famOf(x.cc),h=LIFE.hdi[x.cc],u=LIFE.unemp[x.cc],b=LIFE.bready[x.cc];
+  return{
+    career:{v:ch(A.MC),t:(A.MC>=0?'+':'')+A.MC.toFixed(1)},
+    family:{v:ch(A.IC+0.5*A.DSC),t:((A.IC+0.5*A.DSC)>=0?'+':'')+(A.IC+0.5*A.DSC).toFixed(1)},
+    person:{v:ch(A.ASC),t:(A.ASC>=0?'+':'')+A.ASC.toFixed(1)},
+    safety:sf?{v:[0,100,75,30,0][sf.lv],t:'L'+sf.lv}:null,
+    move:fm?{v:{A:100,B:65,C:25}[fm.t],t:fm.t==='A'?'Clear':fm.t==='B'?'Possible':'Hard'}:null,
+    living:h?{v:clamp01((h-0.80)/0.17*100),t:h.toFixed(3)}:null,
+    work:u?{v:clamp01(100-(u[0]-2)*12),t:u[0].toFixed(1)+'%'}:null,
+    biz:b?{v:clamp01((b-50)/30*100),t:b.toFixed(0)}:null};
+}
+function allRound(){
+  const out=[];
+  for(const x of RANK){if(!safeOf(x.cc)||!famOf(x.cc))continue;const d=dimScores(x);let sw=0,sv=0,known=0;
+    for(const [k,,,w] of DIMS){if(d[k]){sw+=w;sv+=w*d[k].v;known++;}}
+    if(known<6)continue;out.push({x,d,score:sv/sw,known});}
+  return out.sort((a,b)=>b.score-a.score);
+}
+function renderAllRound(){
+  const L=allRound(),el=$('allround');if(!L.length){el.innerHTML='';return;}
+  const top=L[0],d=top.d,names=Object.fromEntries(DIMS.map(([k,n])=>[k,n]));
+  const ranked=DIMS.filter(([k])=>d[k]).map(([k])=>[k,d[k].v]).sort((a,b)=>b[1]-a[1]);
+  const strong=ranked.slice(0,3).map(([k])=>names[k].toLowerCase()),weak=ranked.filter(([,v])=>v<55).slice(-2).map(([k])=>names[k].toLowerCase());
+  const missing=DIMS.filter(([k])=>!d[k]).map(([,n])=>n.toLowerCase());
+  const rows=DIMS.map(([k,n,sub])=>{const s=d[k];return s?`<div class="dim"><span class="lab">${n}<small>${sub}</small></span><span class="bar"><i class="${s.v<40?'lo':s.v<60?'mid':''}" style="width:${Math.max(3,s.v).toFixed(0)}%"></i></span><span class="val">${s.t}</span></div>`
+    :`<div class="dim na"><span class="lab">${n}<small>${sub}</small></span><span class="bar"></span><span class="val">no data</span></div>`;}).join('');
+  el.innerHTML=`<h3>Best all-round for you</h3>
+<div class="ar-hero"><div class="ar-left"><span class="eyebrow">Your strongest overall match</span><h3 class="big2">${esc(top.x.n)}</h3>
+<div class="ar-score"><b>${Math.round(top.score)}</b><span>out of 100, from ${top.known} of 8 checks</span></div>
+<p>Strongest for ${strong.join(', ')}.${weak.length?' Weaker for '+weak.join(' and ')+'.':''} Best city for you there: ${esc(top.x.best.c.n)}.${missing.length?' No data for '+missing.join(' and ')+', so it is left out.':''}</p>
+<p>No country comes out best on every point. This is the best balance of your chart and today's practical conditions.</p>
+<div class="btnrow"><button type="button" class="pri" data-ar="${top.x.cc}">Compare ${esc(top.x.n)} with ${esc(ST.h.n)}</button></div></div>
+<div class="dims">${rows}</div></div>
+<div class="runners">${L.slice(1,4).map((r,i)=>`<button type="button" class="runner" data-ar="${r.x.cc}"><span><b>${i+2}. ${esc(r.x.n)}</b><small>${DIMS.filter(([k])=>r.d[k]).map(([k])=>[k,r.d[k].v]).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k])=>names[k]).join(' · ')}</small></span><em>${Math.round(r.score)}</em></button>`).join('')}</div>`;
 }
 function renderRank(){
   const cur=(ST.moves||[])[0],hc=ST.h.cc,pool=RMODE==='real'?RANK.filter(x=>realistic(x.cc)):RANK,top=pool.slice(0,6);
@@ -25483,6 +25559,7 @@ function init(){
   attach('addCity',q=>{PICK={...q};HILITE=null;renderLineInfo();renderPick();flyTo(q.lat,q.lon,5);});
   loadShow();renderToggles();wireMap();
   attach('moveTo',q=>{const t=q.kind==='country'?{kind:'country',cc:q.cc,n:q.n}:{n:q.n,cc:q.cc,a:q.a,lat:q.lat,lon:q.lon,tz:q.tz};setMove(t);},searchMove);
+  $('allround').addEventListener('click',e=>{const b=e.target.closest('[data-ar]');if(!b)return;const x=RANK.find(r=>r.cc===b.dataset.ar);if(!x)return;setMove({kind:'country',cc:x.cc,n:x.n});$('moveTo').value=x.n;$('moveOut').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
   document.querySelector('.rankwrap .seg').addEventListener('click',e=>{const b=e.target.closest('[data-rmode]');if(!b)return;RMODE=b.dataset.rmode;store.set('rmode',RMODE);renderRank();});
   RMODE=store.get('rmode','real')==='all'?'all':'real';
   for(const id of ['rankList','rankHard'])$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-cc]');if(!b)return;const x=RANK.find(r=>r.cc===b.dataset.cc);if(!x)return;
