@@ -397,8 +397,8 @@ details.fold summary:hover{color:var(--ink)}
     <div class="card span2">
       <h2><span class="stepno">1</span>Your birth details</h2>
       <div class="row">
-        <label for="bDate">Date<input id="bDate" type="date" value="2000-01-01"></label>
-        <label for="bTime">Local time<input id="bTime" type="time" value="12:00"></label>
+        <label for="bDate">Date<input id="bDate" type="date"></label>
+        <label for="bTime">Local time<input id="bTime" type="time"></label>
       </div>
       <div class="row">
         <label for="bCity" style="flex:2 1 220px">Birth place<div class="ac"><input id="bCity" type="text" role="combobox" aria-expanded="false" aria-controls="bCityList" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a city or a country"><ul id="bCityList" class="aclist" role="listbox" hidden></ul></div></label>
@@ -412,6 +412,7 @@ details.fold summary:hover{color:var(--ink)}
       <details class="fold"><summary>Planet positions at birth</summary><div class="scroll"><table id="skyTable"></table></div></details>
     </div>
 
+    <div class="card span2 empty" id="needMore" hidden></div>
     <div class="card span2" id="moveCard">
       <div class="maphead">
         <h2><span class="stepno">2</span>Your best country</h2>
@@ -466,7 +467,7 @@ details.fold summary:hover{color:var(--ink)}
       <div id="pick" hidden></div>
     </div>
 
-    <div class="card span2">
+    <div class="card span2" id="placesCard">
       <div class="maphead">
         <h2><span class="stepno">5</span>More cities for you</h2>
         <div class="seg" role="tablist" aria-label="Place lists">
@@ -483,14 +484,15 @@ details.fold summary:hover{color:var(--ink)}
 
   <!-- COLOURS -->
   <section class="view" id="v-colours">
-    <div class="card">
+    <div class="card" id="colourGate" hidden><h2>Your colours</h2><p>Enter your birth date, time and place on the <a href="#relocation">Relocation</a> page first. Your colours come from the same chart.</p></div>
+    <div class="card gated">
       <div class="row" style="justify-content:space-between"><h2>Colours for your chart</h2><a href="#relocation" class="note">Edit birth details</a></div>
       <div class="two">
         <div class="card"><h3>Vedic reading · Moon</h3><p id="vedTxt"></p><div class="sw" id="vedWear"></div><h3>Go easy on</h3><div class="sw" id="vedAvoid"></div></div>
         <div class="card"><h3>Western reading · Sun</h3><p id="wesTxt"></p><div class="sw" id="wesWear"></div></div>
       </div>
     </div>
-    <div class="two">
+    <div class="two gated">
       <div class="card"><h3>Today around you</h3><p id="todayTxt"></p><div class="sw" id="todaySw"></div></div>
       <div class="card"><h3>Your numbers</h3><p id="numTxt"></p><div class="sw" id="numSw"></div></div>
     </div>
@@ -25167,16 +25169,14 @@ function nearest(lat,lon){
 
 /* ---------- Birth, relocation, colours ---------- */
 const BASE=CITIES.map(c=>({n:c[0],cc:'',a:'',lat:c[1],lon:c[2]}));
-const DEF={d:'2000-01-01',t:'12:00',off:null,mine:[],
-  b:{n:'New York City',cc:'US',a:'NY',lat:40.71,lon:-74.01,tz:'America/New_York'},
-  h:{n:'London',cc:'GB',a:'',lat:51.51,lon:-0.13,tz:'Europe/London'}};
+const DEF={d:'',t:'',off:null,mine:[],b:null,h:null};
 let ST=null,PICK=null,isSample=true;
-function loadState(){const v=store.get('birth2',null);if(v&&v.b&&v.h&&v.d){ST=v;ST.mine=ST.mine||[];isSample=false;}else ST=JSON.parse(JSON.stringify(DEF));ST.moves=ST.moves||[];}
-function saveState(){isSample=false;store.set('birth2',ST);}
+function loadState(){const v=store.get('birth3',null);if(v&&typeof v==='object'){ST={...JSON.parse(JSON.stringify(DEF)),...v};isSample=false;}else ST=JSON.parse(JSON.stringify(DEF));ST.mine=ST.mine||[];ST.moves=ST.moves||[];try{localStorage.removeItem('nf-birth2');localStorage.removeItem('nf-birth');}catch(e){}}
+function saveState(){isSample=false;store.set('birth3',ST);}
 function syncInputs(){
   if(!ST)return;
-  if(document.activeElement!==$('bCity'))$('bCity').value=label(ST.b);
-  if(document.activeElement!==$('hCity'))$('hCity').value=label(ST.h);
+  if(document.activeElement!==$('bCity'))$('bCity').value=ST.b?label(ST.b):'';
+  if(document.activeElement!==$('hCity'))$('hCity').value=ST.h?label(ST.h):'';
   if(document.activeElement!==$('addCity'))$('addCity').value='';
 }
 function birthMs(){
@@ -25442,8 +25442,14 @@ function renderAround(s){
 }
 function drawPeople(){
   if(!ST)return;syncInputs();
-  $('bDate').value=ST.d;$('bTime').value=ST.t;
-  $('sampleNote').textContent=isSample?'Showing a sample chart: 1 January 2000, noon, New York. Enter your own details; they stay in this browser.':'Your details are saved in this browser only.';
+  $('bDate').value=ST.d||'';$('bTime').value=ST.t||'';
+  const ready=!!(ST.d&&ST.t&&ST.b&&ST.h);
+  for(const id of ['moveCard','aroundCard','mapCard','placesCard'])$(id).hidden=!ready;
+  $('needMore').hidden=ready;$('colourGate').hidden=ready;for(const el of document.querySelectorAll('#v-colours .gated'))el.hidden=!ready;
+  if(!ready){const miss=[!ST.d&&'your birth date',!ST.t&&'your birth time',!ST.b&&'your birth place',!ST.h&&'where you live now'].filter(Boolean);
+    $('needMore').innerHTML=`<p>Fill in ${miss.length>1?miss.slice(0,-1).join(', ')+' and '+miss[miss.length-1]:miss[0]} above to see your best country, lucky directions and map.</p>`;
+    $('sampleNote').textContent='Your details stay in this browser only. Nothing is sent or published.';$('offNote').textContent='';$('skyTable').innerHTML='';lastSky=null;return;}
+  $('sampleNote').textContent='Your details stay in this browser only. Nothing is sent or published.';
   const ms=birthMs();if(ms===null)return;
   const s=sky(ms),an=angles(s.gmst,s.ecl,ST.b.lat,ST.b.lon);lastSky=s;
   let h='<tr><th>Body</th><th>Western</th><th>Vedic</th></tr>';
