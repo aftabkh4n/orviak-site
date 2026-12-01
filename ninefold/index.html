@@ -127,10 +127,67 @@ button.pri{background-image:var(--grad); color:#04121A; border-color:transparent
 .aclist li span{color:var(--muted); font-size:12.5px; text-align:right}
 .aclist li:hover,.aclist li[aria-selected="true"]{background:rgba(255,255,255,0.10)}
 .card:focus-within{position:relative; z-index:5}
-#mapCanvas{cursor:crosshair; touch-action:manipulation}
-#pick{border-color:rgba(251,191,36,0.5)}
 .city .rm{grid-column:1/-1; justify-self:start; min-height:40px}
 .tagm{font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:var(--gold); margin-left:8px; font-weight:500}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.span2{grid-column:1/-1}
+details.fold{border-top:1px solid rgba(255,255,255,0.09); padding-top:10px}
+details.fold summary{cursor:pointer; min-height:44px; display:flex; align-items:center; font-weight:600; color:var(--muted)}
+details.fold summary:hover{color:var(--ink)}
+.maphead{display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; justify-content:space-between}
+.mapsearch{flex:0 1 360px}
+.ptoggles{display:flex; flex-wrap:wrap; gap:8px}
+.ptoggles button{display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:6px 12px; border-radius:99px; font-size:13px; background:rgba(255,255,255,0.04)}
+.ptoggles button i{width:10px; height:10px; border-radius:50%; display:block; box-shadow:0 0 10px currentColor}
+.ptoggles button .gl{font-size:16px; line-height:1}
+.ptoggles button small{font-family:var(--mono); font-size:10.5px; color:var(--muted)}
+.ptoggles button[aria-pressed="false"]{opacity:.45}
+.ptoggles button[aria-pressed="false"] i{box-shadow:none}
+.mapwrap{position:relative}
+#mapCanvas{cursor:grab; touch-action:pan-y; border-radius:18px}
+#mapCanvas.dragging{cursor:grabbing}
+#mapCanvas.zoomed{touch-action:none}
+.zoom{position:absolute; top:10px; right:10px; display:flex; flex-direction:column; gap:6px}
+.zoom button{width:44px; height:44px; min-height:44px; padding:0; border-radius:12px; font-size:19px; line-height:1; background:rgba(10,16,38,0.78); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px)}
+.maphint{position:absolute; left:12px; bottom:10px; margin:0; padding:5px 10px; border-radius:99px; font-size:11.5px; color:var(--muted); background:rgba(10,16,38,0.7); pointer-events:none}
+.lineinfo{display:flex; gap:14px; align-items:flex-start; padding:14px 16px; border-radius:16px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.14)}
+.lineinfo .gl{font-size:26px; line-height:1}
+.lineinfo b{display:block; margin-bottom:2px}
+.around{display:grid; grid-template-columns:minmax(0,1fr); gap:16px; align-items:center}
+.compass{width:min(100%,300px); margin:0 auto}
+.compass svg{display:block; width:100%; height:auto}
+.dirs{display:flex; flex-direction:column; gap:10px}
+.dir{display:flex; gap:12px; align-items:flex-start; padding:10px 12px; border-radius:14px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.09)}
+.dir .tag{flex:none; font-family:var(--mono); font-size:11px; letter-spacing:.08em; padding:3px 8px; border-radius:99px; border:1px solid currentColor}
+.dir.pos .tag{color:#86EFAC} .dir.neg .tag{color:#FCA5A5} .dir.neu .tag{color:var(--muted)}
+.dir p{font-size:14px}
+.seg{display:inline-flex; padding:4px; gap:4px; border-radius:14px; background:rgba(255,255,255,0.05); border:1px solid var(--line); flex-wrap:wrap}
+.seg button{border:0; background:none; border-radius:10px; min-height:40px; color:var(--muted)}
+.seg button[aria-selected="true"]{background-image:var(--grad); color:#04121A}
+.pgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr)); gap:14px}
+.pc{display:flex; flex-direction:column; gap:12px; padding:16px; border-radius:18px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); min-width:0}
+.pc.pos{border-color:rgba(74,222,128,0.35)} .pc.neg{border-color:rgba(248,113,113,0.35)}
+.pc-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.pc-head b{display:block; font-family:var(--display); font-size:18px; letter-spacing:-.01em; overflow-wrap:anywhere}
+.pc-head span.where{display:block; font-size:12.5px; color:var(--muted)}
+.badge{flex:none; text-align:right; font-family:var(--mono)}
+.badge strong{display:block; font-size:20px; line-height:1.1}
+.badge small{font-size:11px; letter-spacing:.06em; text-transform:uppercase}
+.pc.pos .badge{color:#86EFAC} .pc.neg .badge{color:#FCA5A5} .pc.neu .badge{color:var(--muted)}
+.meter{position:relative; height:8px; border-radius:99px; background:linear-gradient(90deg,rgba(248,113,113,.75),rgba(148,163,184,.35) 50%,rgba(74,222,128,.8))}
+.meter i{position:absolute; top:50%; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%; background:#F8FAFC; box-shadow:0 0 0 3px rgba(2,6,23,.6)}
+.pc h4{margin:0 0 6px; font-family:var(--mono); font-weight:500; font-size:11px; letter-spacing:.1em; text-transform:uppercase}
+.pc .good h4{color:#86EFAC} .pc .watch h4{color:#FCA5A5}
+.pc ul{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px; font-size:13.5px}
+.pc li{display:flex; gap:8px; align-items:baseline}
+.pc li .gl{flex:none; width:18px; text-align:center}
+.pc li small{color:var(--muted)}
+.pc .quiet{font-size:13.5px; color:var(--muted)}
+.pc .btnrow button{min-height:40px}
+.pc.picked{border-color:rgba(251,191,36,0.6)}
+.empty{padding:18px; border-radius:16px; border:1px dashed rgba(255,255,255,0.2); color:var(--muted); font-size:14px}
+@media (min-width:560px) and (max-width:1039px){ .around{grid-template-columns:minmax(0,260px) minmax(0,1fr)} }
+@media (max-width:559px){ .ptoggles{flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; margin:0 -4px} .ptoggles button{flex:none} .maphint{display:none} }
 /* tablet: tab bar moves to the top, panels pair up */
 @media (min-width:760px){
   .shell{padding:22px 24px 40px; gap:20px}
@@ -156,7 +213,7 @@ button.pri{background-image:var(--grad); color:#04121A; border-color:transparent
   nav a:hover{background-color:rgba(255,255,255,0.07)}
   .sidefoot{display:block; margin-top:auto; font-size:12px; color:var(--muted); padding:0 6px}
   section.view.cols2{grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr)}
-  section.view.cols2#v-relocation{grid-template-columns:minmax(0,0.75fr) minmax(0,1.25fr)}
+  section.view.cols2#v-relocation{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .card{transition:border-color .25s}
   .card:hover{border-color:rgba(255,255,255,0.26)}
   .card .card:hover{border-color:var(--line)}
@@ -259,27 +316,50 @@ button.pri{background-image:var(--grad); color:#04121A; border-color:transparent
       </div>
       <p class="note" id="offNote"></p>
       <p class="note" id="sampleNote"></p>
-      <div class="scroll"><table id="skyTable"></table></div>
+      <details class="fold"><summary>Planet positions at birth</summary><div class="scroll"><table id="skyTable"></table></div></details>
     </div>
-    <div class="card">
-      <h2>Your lines across the world</h2>
-      <label for="addCity">Add a place to rank<div class="ac"><input id="addCity" type="text" role="combobox" aria-expanded="false" aria-controls="addCityList" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type any city, or tap the map below"><ul id="addCityList" class="aclist" role="listbox" hidden></ul></div></label>
-      <canvas id="mapCanvas" aria-label="World map of planetary lines. Tap anywhere to read that place."></canvas>
-      <div id="pick" class="card" hidden></div>
-      <div class="legend">
-        <span><b style="background:var(--green)"></b>Jupiter and Venus lines</span>
-        <span><b style="background:var(--red)"></b>Saturn and Mars lines</span>
-        <span>● places, coloured by reading</span>
-        <span><b style="background:var(--gold)"></b>your pick</span>
+
+    <div class="card" id="aroundCard">
+      <h2 id="aroundTitle">Around you</h2>
+      <div class="around">
+        <div class="compass" id="compass" role="img" aria-label="Compass of supportive and demanding directions from where you live"></div>
+        <div class="dirs" id="dirs"></div>
       </div>
-      <div id="mineWrap" hidden><h3>Your places</h3><div id="relMine"></div></div>
-      <div class="two">
-        <div><h3>Most supportive</h3><div id="relBest"></div></div>
-        <div><h3>Most demanding</h3><div id="relWorst"></div></div>
+      <div id="homeCard"></div>
+    </div>
+
+    <div class="card span2" id="mapCard">
+      <div class="maphead">
+        <h2>Your lines across the world</h2>
+        <label for="addCity" class="mapsearch"><span class="sr">Find a place</span><div class="ac"><input id="addCity" type="text" role="combobox" aria-expanded="false" aria-controls="addCityList" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Find any city, or tap the map"><ul id="addCityList" class="aclist" role="listbox" hidden></ul></div></label>
       </div>
-      <h3>Where you live now</h3><div id="relHome"></div>
-      <h3>All ranked places</h3><div class="list" id="relAll"></div>
-      <p class="note">A planet counts for a place when it was rising, setting, overhead or underfoot there at your birth moment, within 8°. Jupiter, Venus, Sun, Moon and Mercury add to the score. Saturn, Mars and the lunar nodes subtract.</p>
+      <div class="ptoggles" id="ptoggles" role="group" aria-label="Planet lines to show"></div>
+      <div class="mapwrap">
+        <canvas id="mapCanvas" aria-label="World map of your planet lines. Drag to pan, pinch or scroll to zoom, tap a line or a place to read it."></canvas>
+        <div class="zoom" role="group" aria-label="Map zoom">
+          <button type="button" id="zIn" aria-label="Zoom in">+</button>
+          <button type="button" id="zOut" aria-label="Zoom out">−</button>
+          <button type="button" id="zHome" aria-label="Show where I live">⌂</button>
+          <button type="button" id="zAll" aria-label="Show the whole world">⤢</button>
+        </div>
+        <p class="maphint">Drag to move · pinch or scroll to zoom · tap a line or a place</p>
+      </div>
+      <div id="lineInfo" class="lineinfo" hidden></div>
+      <div id="pick" hidden></div>
+    </div>
+
+    <div class="card span2">
+      <div class="maphead">
+        <h2>Places for you</h2>
+        <div class="seg" role="tablist" aria-label="Place lists">
+          <button type="button" role="tab" id="tabBest" data-tab="best" aria-selected="true">Best matches</button>
+          <button type="button" role="tab" id="tabMine" data-tab="mine" aria-selected="false">Your places</button>
+          <button type="button" role="tab" id="tabTough" data-tab="tough" aria-selected="false">Toughest</button>
+        </div>
+      </div>
+      <p class="note" id="tabNote"></p>
+      <div class="pgrid" id="placeGrid" role="tabpanel"></div>
+      <p class="note">A planet counts for a place when it was rising, setting, overhead or underfoot there at your birth moment, within 8°. Jupiter, Venus, the Sun, the Moon and Mercury count as supportive. Mars, Saturn and the lunar nodes count as demanding. Directions come from where each planet stood in the sky, seen from where you live, at your birth moment.</p>
     </div>
   </section>
 
@@ -24985,12 +25065,110 @@ function birthMs(){
 const chips=(el,list)=>{el.innerHTML=list.map(([n,c])=>`<span class="chip"><i style="background:${c}"></i>${n}</span>`).join('');};
 const dedupe=l=>l.filter((x,i)=>l.findIndex(y=>y[0]===x[0])===i);
 const same=(a,b)=>Math.abs(a.lat-b.lat)<0.3&&Math.abs(n180(a.lon-b.lon))<0.3;
-const cityRow=(c,r,extra='')=>`<div class="city"><span class="nm">${esc(c.n)}${c.cc?'<span class="note">, '+esc(country(c.cc))+'</span>':''}${c.mine?'<span class="tagm">ADDED</span>':''}</span><span class="pill ${r.verdict}">${r.verdict==='pos'?'Supportive':r.verdict==='neg'?'Demanding':'Quiet'} ${r.score>0?'+':''}${r.score.toFixed(1)}</span><span class="ln">${r.hits.length?r.hits.sort((a,b)=>a.orb-b.orb).map(h=>`${h.planet} ${h.angle}: ${PTHEME[h.planet]} ${ATHEME[h.angle]}`).join('. ')+'.':'No planet close to an angle here. A neutral place for this chart.'}</span>${extra}</div>`;
-let lastSky=null,lastRes=[];
+const GLYPH={Sun:'☉',Moon:'☽',Mercury:'☿',Venus:'♀\uFE0E',Jupiter:'♃',Mars:'♂\uFE0E',Saturn:'♄',Rahu:'☊',Ketu:'☋'};
+const PCLR={Sun:'#FBBF24',Moon:'#E2E8F0',Mercury:'#22D3EE',Venus:'#F472B6',Jupiter:'#4ADE80',Mars:'#F87171',Saturn:'#A78BFA',Rahu:'#94A3B8',Ketu:'#D6B98C'};
+const PORDER=['Jupiter','Venus','Sun','Moon','Mercury','Mars','Saturn','Rahu','Ketu'];
+const ANAME={ASC:'rising line',DSC:'setting line',MC:'overhead line',IC:'underfoot line'};
+const ASHORT={ASC:'AS',DSC:'DS',MC:'MC',IC:'IC'};
+const VLAB={pos:'Supportive',neg:'Demanding',neu:'Quiet'};
+const strength=o=>o<=2?'strong':o<=5?'clear':'mild';
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const R_KM=6371;
+function gcKm(a1,o1,a2,o2){const d=sin((a2-a1)/2)**2+cos(a1)*cos(a2)*sin(n180(o2-o1)/2)**2;return 2*R_KM*Math.asin(Math.min(1,Math.sqrt(d)));}
+function bearing(a1,o1,a2,o2){return n360(atan2(sin(n180(o2-o1))*cos(a2),cos(a1)*sin(a2)-sin(a1)*cos(a2)*cos(n180(o2-o1))));}
+const DIR8=['north','north-east','east','south-east','south','south-west','west','north-west'];
+const DIRS=['N','NE','E','SE','S','SW','W','NW'];
+const dirOf=b=>DIR8[Math.round(n360(b)/45)%8];
+function placeCard(c,r,opts={}){
+  const hits=[...r.hits].sort((x,y)=>x.orb-y.orb),good=hits.filter(h=>WEIGHT[h.planet]>0),bad=hits.filter(h=>WEIGHT[h.planet]<0);
+  const li=h=>`<li><span class="gl" style="color:${PCLR[h.planet]}">${GLYPH[h.planet]}</span><span>${cap(PTHEME[h.planet])} ${ATHEME[h.angle]} <small>${h.planet} ${ANAME[h.angle]}, ${strength(h.orb)}</small></span></li>`;
+  const pct=Math.max(2,Math.min(98,50+r.score/7*50));
+  const where=c.cc?esc((c.a?c.a+', ':'')+country(c.cc)):(opts.sub||'');
+  return `<div class="pc ${r.verdict}${opts.picked?' picked':''}">
+<div class="pc-head"><div><b>${esc(c.n)}</b><span class="where">${where}${opts.dist?' · '+opts.dist:''}</span></div><div class="badge"><strong>${r.score>0?'+':''}${r.score.toFixed(1)}</strong><small>${VLAB[r.verdict]}</small></div></div>
+<div class="meter" aria-hidden="true"><i style="left:${pct}%"></i></div>
+${good.length?`<div class="good"><h4>Good for</h4><ul>${good.map(li).join('')}</ul></div>`:''}
+${bad.length?`<div class="watch"><h4>Watch out for</h4><ul>${bad.map(li).join('')}</ul></div>`:''}
+${hits.length?'':'<p class="quiet">No planet close to an angle here. A neutral, quiet place for this chart.</p>'}
+${opts.actions||''}</div>`;
+}
+let lastSky=null,BEST=[],TOUGH=[],TAB='best';
 function renderPick(){
   const el=$('pick');if(!PICK||!lastSky){el.hidden=true;return;}
   el.hidden=false;
-  el.innerHTML=`<h3>Picked on the map</h3>${cityRow(PICK,cityLines(lastSky,PICK.lat,PICK.lon))}<div class="btnrow"><button type="button" class="pri" data-act="add">Add to my places</button><button type="button" data-act="birth">Set as birth place</button><button type="button" data-act="home">Set as where I live</button></div>`;
+  const isMine=ST.mine.some(m=>same(m,PICK));
+  el.innerHTML=placeCard(PICK,cityLines(lastSky,PICK.lat,PICK.lon),{picked:true,sub:'Picked on the map',actions:`<div class="btnrow">${isMine?'<button type="button" disabled>In your places</button>':'<button type="button" class="pri" data-act="add">Add to my places</button>'}<button type="button" data-act="birth">Set as birth place</button><button type="button" data-act="home">Set as where I live</button></div>`});
+}
+function spread(list,n){const out=[];for(const x of list){if(out.length>=n)break;if(out.every(y=>gcKm(x.c.lat,x.c.lon,y.c.lat,y.c.lon)>700))out.push(x);}return out;}
+function computeMatches(s){
+  const P=places(),N=Math.min(P.length,4000),all=[];
+  for(let i=0;i<N;i++){const c=P[i];all.push({c,r:cityLines(s,c.lat,c.lon)});}
+  BEST=spread([...all].sort((a,b)=>b.r.score-a.r.score),6);
+  TOUGH=spread([...all].sort((a,b)=>a.r.score-b.r.score),6);
+}
+function renderTabs(){
+  for(const id of ['tabBest','tabMine','tabTough']){const t=$(id);t.setAttribute('aria-selected',String(t.dataset.tab===TAB));}
+  $('tabMine').textContent=`Your places${ST.mine.length?' ('+ST.mine.length+')':''}`;
+  const g=$('placeGrid'),act=(x)=>`<div class="btnrow"><button type="button" data-show="${x.c.lat},${x.c.lon}">Show on map</button></div>`;
+  if(TAB==='best'){$('tabNote').textContent='The strongest supportive places among the world\'s 4,000 largest cities, kept at least 700 km apart.';g.innerHTML=BEST.map(x=>placeCard(x.c,x.r,{actions:act(x)})).join('');}
+  if(TAB==='tough'){$('tabNote').textContent='The places where demanding lines are strongest for you, among the same 4,000 cities.';g.innerHTML=TOUGH.map(x=>placeCard(x.c,x.r,{actions:act(x)})).join('');}
+  if(TAB==='mine'){$('tabNote').textContent='Places you added. They stay in this browser.';
+    g.innerHTML=ST.mine.length?ST.mine.map((m,i)=>placeCard(m,cityLines(lastSky,m.lat,m.lon),{actions:`<div class="btnrow"><button type="button" data-show="${m.lat},${m.lon}">Show on map</button><button type="button" data-rm="${i}" aria-label="Remove ${esc(m.n)}">Remove</button></div>`})).join('')
+      :'<div class="empty">No places yet. Find a city with the search box above the map, or tap the map and choose Add to my places.</div>';}
+}
+function lineSet(s){
+  const L=[];
+  for(const p of PORDER){const b=s.bodies[p];if(!b)continue;
+    const mc=n180(b.ra-s.gmst);L.push({p,a:'MC',mer:mc},{p,a:'IC',mer:n180(mc+180)});
+    for(const ang of ['ASC','DSC']){const pts=[];
+      for(let lat=-80;lat<=80;lat+=1){const c=-tan(lat)*tan(b.dec);if(Math.abs(c)>=1){pts.push(null);continue;}const h0=acos(c);pts.push([lat,n180(b.ra-s.gmst+(ang==='ASC'?-h0:h0))]);}
+      L.push({p,a:ang,pts});}
+  }
+  return L;
+}
+let LINES=[];
+function localSpace(s,lat,lon){
+  const lst=n360(s.gmst+lon),out={};
+  for(const p of PORDER){const b=s.bodies[p];if(!b)continue;const H=n180(lst-b.ra);
+    out[p]=n360(atan2(-cos(b.dec)*sin(H),sin(b.dec)*cos(lat)-cos(b.dec)*sin(lat)*cos(H)));}
+  return out;
+}
+function nearLines(lat,lon){
+  const res=[];
+  for(const L of LINES){let best=1e9,bb=0;
+    if(L.mer!==undefined){for(let la=-80;la<=80;la+=1){const d=gcKm(lat,lon,la,L.mer);if(d<best){best=d;bb=bearing(lat,lon,la,L.mer);}}}
+    else for(const q of L.pts){if(!q)continue;const d=gcKm(lat,lon,q[0],q[1]);if(d<best){best=d;bb=bearing(lat,lon,q[0],q[1]);}}
+    res.push({...L,km:best,brg:bb});}
+  return res.sort((a,b)=>a.km-b.km);
+}
+const kmTxt=k=>k<50?'right here':k<1000?Math.round(k/10)*10+' km':(Math.round(k/100)*100).toLocaleString('en-US')+' km';
+function renderAround(s){
+  const h=ST.h,az=localSpace(s,h.lat,h.lon),sec=new Array(8).fill(0),who=Array.from({length:8},()=>[]);
+  for(const p of PORDER){if(az[p]===undefined)continue;for(let i=0;i<8;i++){const d=Math.abs(n180(az[p]-i*45));if(d<45){sec[i]+=WEIGHT[p]*(1-d/45);}if(d<=22.5)who[i].push(p);}}
+  const S=300,C=S/2,R1=128,R0=74;let svg=`<svg viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg">`;
+  const pt=(r,b)=>[C+r*sin(b),C-r*cos(b)];
+  for(let i=0;i<8;i++){const v=sec[i],col=v>0.5?'74,222,128':v<-0.5?'248,113,113':'148,163,184',op=Math.min(0.85,0.12+Math.abs(v)/5);
+    const b0=i*45-22.5+1,b1=i*45+22.5-1,[x0,y0]=pt(R1,b0),[x1,y1]=pt(R1,b1),[x2,y2]=pt(R0,b1),[x3,y3]=pt(R0,b0);
+    svg+=`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${R1} ${R1} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)} A${R0} ${R0} 0 0 0 ${x3.toFixed(1)} ${y3.toFixed(1)}Z" fill="rgba(${col},${op.toFixed(2)})" stroke="rgba(255,255,255,0.18)"></path>`;
+    const [lx,ly]=pt((R0+R1)/2,i*45);svg+=`<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#F8FAFC">${DIRS[i]}</text>`;}
+  svg+=`<circle cx="${C}" cy="${C}" r="${R0-6}" fill="rgba(2,6,23,0.55)" stroke="rgba(255,255,255,0.15)"></circle>`;
+  for(const p of PORDER){if(az[p]===undefined||p==='Rahu'||p==='Ketu')continue;const [x,y]=pt(R0-8,az[p]),[x2,y2]=pt(R1+14,az[p]);
+    svg+=`<line x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${PCLR[p]}" stroke-opacity="0.75" stroke-width="1.6"></line><text x="${x2.toFixed(1)}" y="${(y2+5).toFixed(1)}" text-anchor="middle" font-size="15" fill="${PCLR[p]}">${GLYPH[p]}</text>`;}
+  svg+=`<circle cx="${C}" cy="${C}" r="4" fill="#F8FAFC"></circle><text x="${C}" y="${C+20}" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" fill="#B6C2D9">${esc(h.n.length>16?h.n.slice(0,15)+'…':h.n)}</text></svg>`;
+  $('compass').innerHTML=svg;
+  $('aroundTitle').textContent=`Around you in ${h.n}`;
+  const order=[...Array(8).keys()].sort((a,b)=>sec[b]-sec[a]),best=order.filter(i=>sec[i]>0.5).slice(0,2),worst=order.reverse().filter(i=>sec[i]<-0.5).slice(0,2);
+  const names=i=>who[i].filter(p=>p!=='Rahu'&&p!=='Ketu');
+  const list=ps=>ps.map(p=>`<span style="color:${PCLR[p]}">${GLYPH[p]}</span> ${p}`).join(', ');
+  let html='';
+  html+=best.length?best.map(i=>`<div class="dir pos"><span class="tag">GO ${DIRS[i]}</span><p>${cap(DIR8[i])} of ${esc(h.n)}${names(i).length?': '+list(names(i))+' '+(names(i).length>1?'sit':'sits')+' this way. Good for '+names(i).filter(p=>WEIGHT[p]>0).map(p=>PTHEME[p]).join('; ')+'.':' leans supportive.'}</p></div>`).join('')
+    :'<div class="dir neu"><span class="tag">EVEN</span><p>No direction stands out as supportive from here.</p></div>';
+  html+=worst.map(i=>`<div class="dir neg"><span class="tag">EASY ${DIRS[i]}</span><p>${cap(DIR8[i])}${names(i).length?': '+list(names(i))+'. Expect '+names(i).filter(p=>WEIGHT[p]<0).map(p=>PTHEME[p]).join('; ')+'.':' leans demanding.'}</p></div>`).join('');
+  const nl=nearLines(h.lat,h.lon),ng=nl.find(l=>WEIGHT[l.p]>0),nb=nl.find(l=>WEIGHT[l.p]<0&&l.p!=='Rahu'&&l.p!=='Ketu');
+  if(ng)html+=`<div class="dir pos"><span class="tag">NEAREST +</span><p><span style="color:${PCLR[ng.p]}">${GLYPH[ng.p]}</span> ${ng.p} ${ANAME[ng.a]}, ${kmTxt(ng.km)}${ng.km>=50?' to the '+dirOf(ng.brg):''}. ${cap(PTHEME[ng.p])} ${ATHEME[ng.a]}.</p></div>`;
+  if(nb)html+=`<div class="dir neg"><span class="tag">NEAREST −</span><p><span style="color:${PCLR[nb.p]}">${GLYPH[nb.p]}</span> ${nb.p} ${ANAME[nb.a]}, ${kmTxt(nb.km)}${nb.km>=50?' to the '+dirOf(nb.brg):''}.</p></div>`;
+  $('dirs').innerHTML=html;
+  $('homeCard').innerHTML=placeCard(h,cityLines(s,h.lat,h.lon),{sub:'Where you live'});
 }
 function drawPeople(){
   if(!ST)return;syncInputs();
@@ -25002,15 +25180,7 @@ function drawPeople(){
   const rows=[['Ascendant',an.asc],...Object.entries(s.bodies).map(([k,b])=>[k,b.lon])];
   for(const [k,lon] of rows)h+=`<tr><td>${k}</td><td>${fmtLon(lon)}</td><td>${fmtLon(lon-s.ayan)}</td></tr>`;
   $('skyTable').innerHTML=h;
-  const mine=ST.mine.map((m,i)=>({...m,mine:true,idx:i}));
-  const all=[...BASE.filter(b=>!mine.some(m=>same(m,b))),...mine];
-  lastRes=all.map(c=>({c,r:cityLines(s,c.lat,c.lon)})).sort((a,b)=>b.r.score-a.r.score);
-  $('relBest').innerHTML=lastRes.slice(0,3).map(x=>cityRow(x.c,x.r)).join('');
-  $('relWorst').innerHTML=lastRes.slice(-3).reverse().map(x=>cityRow(x.c,x.r)).join('');
-  $('relHome').innerHTML=cityRow(ST.h,cityLines(s,ST.h.lat,ST.h.lon));
-  $('relAll').innerHTML=lastRes.map(x=>cityRow(x.c,x.r)).join('');
-  $('mineWrap').hidden=!mine.length;
-  $('relMine').innerHTML=mine.map(m=>cityRow(m,cityLines(s,m.lat,m.lon),`<button type="button" class="rm" data-rm="${m.idx}" aria-label="Remove ${esc(m.n)}">Remove</button>`)).join('');
+  LINES=lineSet(s);computeMatches(s);renderAround(s);renderTabs();
   renderPick();drawMap();
   // colours
   const moonSid=n360(s.bodies.Moon.lon-s.ayan),ms_=signOf(moonSid),ml=LORD[ms_],nk=Math.floor(moonSid/(360/27)),nl=NAKLORD[nk%9];
@@ -25031,34 +25201,92 @@ function drawPeople(){
   $('numTxt').textContent=`Birth number ${bn} vibrates with ${NUMP[bn]}. Life path ${lp} vibrates with ${NUMP[lp]}. Nine numbers, nine planets: the same wheel Gann squared.`;
   chips($('numSw'),dedupe([...PCOL[NUMP[bn]].slice(0,2),...PCOL[NUMP[lp]].slice(0,2)]));
 }
-const MAPLAT=75;
+const MV={cx:0,cy:12,z:1};let SHOW=null,HILITE=null;
+function loadShow(){const v=store.get('lines',null);SHOW=new Set(Array.isArray(v)?v:['Sun','Moon','Mercury','Venus','Jupiter','Mars','Saturn']);}
+function mapGeom(){const c=$('mapCanvas'),w=c.clientWidth||320,h=Math.round(Math.max(240,Math.min(620,w<560?w*0.72:w*0.5))),k=w/360*MV.z;return{c,w,h,k};}
+function clampView(){const {w,h,k}=mapGeom(),hw=w/2/k,hh=h/2/k;
+  MV.cx=hw>=180?0:Math.max(-180+hw,Math.min(180-hw,MV.cx));
+  MV.cy=hh>=84?0:Math.max(-84+hh,Math.min(84-hh,MV.cy));
+  $('mapCanvas').classList.toggle('zoomed',MV.z>1.01);}
+let raf=0;function reqMap(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;drawMap();});}
 function drawMap(){
   if(!lastSky||!$('v-relocation').classList.contains('on'))return;
-  const c=$('mapCanvas'),{g,w,h}=setup(c,Math.max(170,(c.clientWidth||320)/2.4));
-  const X=lon=>(n180(lon)+180)/360*w,Y=lat=>(MAPLAT-lat)/(2*MAPLAT)*h;
-  const grid=css('--grid'),red=css('--red'),green=css('--green'),muted=css('--muted'),ink=css('--ink'),gold=css('--gold');
-  g.fillStyle='rgba(255,255,255,0.10)';g.strokeStyle='rgba(255,255,255,0.28)';g.lineWidth=0.8;
-  for(const r of LAND){g.beginPath();for(let i=0;i<r.length;i+=2){const x=(r[i]+180)/360*w,y=Y(r[i+1]);i?g.lineTo(x,y):g.moveTo(x,y);}g.closePath();g.fill();g.stroke();}
-  g.strokeStyle=grid;g.lineWidth=1;for(let l=-150;l<=150;l+=30){g.beginPath();g.moveTo(X(l),0);g.lineTo(X(l),h);g.stroke();}
-  for(let l=-60;l<=60;l+=30){g.beginPath();g.moveTo(0,Y(l));g.lineTo(w,Y(l));g.stroke();}
-  g.font='9.5px "JetBrains Mono",monospace';g.textBaseline='top';
-  for(const p of ['Jupiter','Venus','Saturn','Mars']){
-    const b=lastSky.bodies[p],col=WEIGHT[p]>0?green:red;g.strokeStyle=col;g.fillStyle=col;g.lineWidth=1.4;
-    for(const off of [0,180]){const x=X(b.ra+off-lastSky.gmst);g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();g.fillText(p.slice(0,2)+(off?' IC':' MC'),Math.min(x+2,w-34),2+['Jupiter','Venus','Saturn','Mars'].indexOf(p)*10);}
-    for(const sgn of [-1,1]){g.beginPath();let pen=false,px=0;
-      for(let lat=-70;lat<=70;lat+=2){const cc=-tan(lat)*tan(b.dec);if(Math.abs(cc)>=1){pen=false;continue;}
-        const x=X(b.ra+sgn*acos(cc)-lastSky.gmst),y=Y(lat);if(pen&&Math.abs(x-px)<w/3)g.lineTo(x,y);else g.moveTo(x,y);pen=true;px=x;}
-      g.globalAlpha=0.7;g.stroke();g.globalAlpha=1;}
-  }
-  for(const {c:ct,r} of lastRes){g.fillStyle=r.verdict==='pos'?green:r.verdict==='neg'?red:muted;g.beginPath();g.arc(X(ct.lon),Y(ct.lat),ct.mine?4.6:r.verdict==='neu'?2.2:3.4,0,7);g.fill();
-    if(ct.mine){g.strokeStyle=ink;g.lineWidth=1;g.stroke();}}
-  g.strokeStyle=ink;g.lineWidth=1.5;g.beginPath();g.arc(X(ST.h.lon),Y(ST.h.lat),7,0,7);g.stroke();
-  if(PICK){const x=X(PICK.lon),y=Y(PICK.lat);g.strokeStyle=gold;g.lineWidth=2;g.beginPath();g.arc(x,y,9,0,7);g.stroke();
-    g.beginPath();g.moveTo(x-14,y);g.lineTo(x+14,y);g.moveTo(x,y-14);g.lineTo(x,y+14);g.stroke();}
+  clampView();
+  const G=mapGeom(),{g,w,h}=setup(G.c,G.h),k=G.k;
+  const X=lon=>w/2+(lon-MV.cx)*k,Y=lat=>h/2-(lat-MV.cy)*k;
+  g.fillStyle='rgba(8,20,48,0.55)';g.fillRect(0,0,w,h);
+  g.fillStyle='rgba(255,255,255,0.10)';g.strokeStyle='rgba(255,255,255,0.30)';g.lineWidth=0.8;g.lineJoin='round';
+  for(const r of LAND){g.beginPath();for(let i=0;i<r.length;i+=2){const x=X(r[i]),y=Y(r[i+1]);i?g.lineTo(x,y):g.moveTo(x,y);}g.closePath();g.fill();g.stroke();}
+  const step=MV.z>=6?5:MV.z>=3?10:30;g.strokeStyle='rgba(255,255,255,0.07)';g.lineWidth=1;
+  for(let l=-180;l<=180;l+=step){g.beginPath();g.moveTo(X(l),0);g.lineTo(X(l),h);g.stroke();}
+  for(let l=-90;l<=90;l+=step){g.beginPath();g.moveTo(0,Y(l));g.lineTo(w,Y(l));g.stroke();}
+  const labels=[];
+  for(const L of LINES){if(!SHOW.has(L.p))continue;const hl=HILITE&&HILITE.p===L.p&&HILITE.a===L.a;
+    g.strokeStyle=PCLR[L.p];g.lineWidth=hl?3.4:1.7;g.globalAlpha=hl?1:(HILITE?0.35:0.85);
+    if(L.a==='IC'||L.a==='DSC')g.setLineDash([7,5]);else g.setLineDash([]);
+    g.beginPath();
+    if(L.mer!==undefined){const x=X(L.mer);g.moveTo(x,0);g.lineTo(x,h);if(x>8&&x<w-60)labels.push([x+4,L.a==='MC'?8:h-30,L]);}
+    else{let pen=false,px=0,cand=null;for(const q of L.pts){if(!q){pen=false;continue;}const x=X(q[1]),y=Y(q[0]);
+      if(pen&&Math.abs(x-px)<w*0.4)g.lineTo(x,y);else g.moveTo(x,y);pen=true;px=x;
+      if(x>8&&x<w-70&&y>30&&y<h-40){const sc=Math.abs(y-(L.a==='ASC'?h*0.3:h*0.68));if(!cand||sc<cand[3])cand=[x+5,y,L,sc];}}
+      if(cand)labels.push(cand);}
+    g.stroke();g.setLineDash([]);g.globalAlpha=1;}
+  g.font='600 11px "JetBrains Mono",monospace';g.textBaseline='middle';const used=[];
+  for(const [x,y,L] of labels){const t=`${GLYPH[L.p]} ${ASHORT[L.a]}`,tw=g.measureText(t).width+12;let yy=y;
+    for(let n=0;n<6&&used.some(u=>Math.abs(u[0]-x)<tw&&Math.abs(u[1]-yy)<18);n++)yy+=18;
+    used.push([x,yy]);g.fillStyle='rgba(5,8,22,0.82)';g.beginPath();g.roundRect?g.roundRect(x,yy,tw,18,9):g.rect(x,yy,tw,18);g.fill();
+    g.fillStyle=PCLR[L.p];g.fillText(t,x+6,yy+9.5);}
+  const dot=(c,col,r)=>{g.fillStyle=col;g.beginPath();g.arc(X(c.lon),Y(c.lat),r,0,7);g.fill();g.strokeStyle='rgba(2,6,23,0.8)';g.lineWidth=1.5;g.stroke();};
+  for(const x of BEST)dot(x.c,'#4ADE80',3.6);
+  for(const x of TOUGH)dot(x.c,'#F87171',3.6);
+  for(const m of ST.mine)dot(m,'#F8FAFC',4.2);
+  const ring=(c,col,lab)=>{const x=X(c.lon),y=Y(c.lat);g.strokeStyle=col;g.lineWidth=2;g.beginPath();g.arc(x,y,7,0,7);g.stroke();
+    g.font='600 11.5px Manrope,sans-serif';const tw=g.measureText(lab).width+12;g.fillStyle='rgba(5,8,22,0.82)';g.beginPath();g.roundRect?g.roundRect(x+10,y-9,tw,18,9):g.rect(x+10,y-9,tw,18);g.fill();g.fillStyle=col;g.fillText(lab,x+16,y+0.5);};
+  ring(ST.b,'#22D3EE','Born');ring(ST.h,'#F8FAFC','Home');
+  if(PICK){const x=X(PICK.lon),y=Y(PICK.lat);g.strokeStyle='#FBBF24';g.lineWidth=2;g.beginPath();g.arc(x,y,10,0,7);g.stroke();
+    g.beginPath();g.moveTo(x-16,y);g.lineTo(x+16,y);g.moveTo(x,y-16);g.lineTo(x,y+16);g.stroke();}
+}
+function screenToGeo(px,py){const {w,h,k}=mapGeom();return{lon:MV.cx+(px-w/2)/k,lat:MV.cy-(py-h/2)/k};}
+function zoomAt(f,px,py){const {w,h}=mapGeom();px=px??w/2;py=py??h/2;const a=screenToGeo(px,py);MV.z=Math.max(1,Math.min(24,MV.z*f));clampView();const {k}=mapGeom();MV.cx=a.lon-(px-w/2)/k;MV.cy=a.lat+(py-h/2)/k;reqMap();}
+function flyTo(lat,lon,z){MV.z=Math.max(MV.z,z||5);MV.cx=lon;MV.cy=lat;reqMap();}
+function hitLine(px,py){const {w,h,k}=mapGeom();const X=lon=>w/2+(lon-MV.cx)*k,Y=lat=>h/2-(lat-MV.cy)*k;let best=null,bd=14;
+  for(const L of LINES){if(!SHOW.has(L.p))continue;let d=1e9;
+    if(L.mer!==undefined)d=Math.abs(X(L.mer)-px);
+    else{let prev=null;for(const q of L.pts){if(!q){prev=null;continue;}const x=X(q[1]),y=Y(q[0]);
+      if(prev&&Math.abs(x-prev[0])<w*0.4){const dx=x-prev[0],dy=y-prev[1],t=Math.max(0,Math.min(1,((px-prev[0])*dx+(py-prev[1])*dy)/(dx*dx+dy*dy||1)));d=Math.min(d,Math.hypot(prev[0]+t*dx-px,prev[1]+t*dy-py));}prev=[x,y];}}
+    if(d<bd){bd=d;best=L;}}
+  return best;}
+function renderLineInfo(){const el=$('lineInfo');if(!HILITE){el.hidden=true;return;}const L=HILITE,good=WEIGHT[L.p]>0;el.hidden=false;
+  el.innerHTML=`<span class="gl" style="color:${PCLR[L.p]}">${GLYPH[L.p]}</span><div><b>${L.p} ${ANAME[L.a]} · ${good?'supportive':'demanding'}</b><p class="note">${cap(PTHEME[L.p])} ${ATHEME[L.a]}. Felt most within about 500 km of the line, fading with distance.</p></div>`;}
+function renderToggles(){$('ptoggles').innerHTML=PORDER.map(p=>`<button type="button" data-p="${p}" aria-pressed="${SHOW.has(p)}"><i style="background:${PCLR[p]};color:${PCLR[p]}"></i><span class="gl" style="color:${PCLR[p]}">${GLYPH[p]}</span>${p}<small>${WEIGHT[p]>0?'+':'−'}</small></button>`).join('');}
+function wireMap(){
+  const c=$('mapCanvas'),pts=new Map();let start=null,pinch=null,moved=false;
+  const rel=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+  c.addEventListener('pointerdown',e=>{pts.set(e.pointerId,rel(e));if(pts.size===1){start={p:rel(e),cx:MV.cx,cy:MV.cy,t:Date.now()};moved=false;}
+    if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:MV.z};}
+    if(e.pointerType==='mouse'||MV.z>1.01||pts.size===2){try{c.setPointerCapture(e.pointerId);}catch(_){}}});
+  c.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,rel(e));
+    if(pts.size===2&&pinch){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;zoomAt((pinch.z*d/pinch.d)/MV.z,mx,my);moved=true;return;}
+    if(start){const [x,y]=rel(e),dx=x-start.p[0],dy=y-start.p[1];if(Math.hypot(dx,dy)>6)moved=true;
+      if(moved&&(MV.z>1.01||e.pointerType==='mouse')){const {k}=mapGeom();MV.cx=start.cx-dx/k;MV.cy=start.cy+dy/k;c.classList.add('dragging');reqMap();}}});
+  const end=e=>{const had=pts.has(e.pointerId);pts.delete(e.pointerId);if(pts.size<2)pinch=null;c.classList.remove('dragging');
+    if(had&&pts.size===0&&start&&!moved&&e.type==='pointerup'){const [x,y]=rel(e);tap(x,y);}if(pts.size===0)start=null;};
+  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+  c.addEventListener('wheel',e=>{e.preventDefault();const [x,y]=rel(e);zoomAt(Math.exp(-e.deltaY*0.0015),x,y);},{passive:false});
+  c.addEventListener('dblclick',e=>{const [x,y]=rel(e);zoomAt(2,x,y);});
+  function tap(x,y){const L=hitLine(x,y);HILITE=L?{p:L.p,a:L.a}:null;renderLineInfo();
+    const {lat,lon}=screenToGeo(x,y);if(lat>85||lat<-85){reqMap();return;}const {p:q,km}=nearest(lat,lon);
+    PICK=km<=Math.max(60,250/MV.z)?{...q}:{n:`${Math.abs(lat).toFixed(1)}°${lat>=0?'N':'S'}, ${Math.abs(n180(lon)).toFixed(1)}°${n180(lon)>=0?'E':'W'}`,cc:'',a:'',lat:+lat.toFixed(2),lon:+n180(lon).toFixed(2),tz:q.tz};
+    renderPick();reqMap();}
+  $('zIn').addEventListener('click',()=>zoomAt(1.8));$('zOut').addEventListener('click',()=>zoomAt(1/1.8));
+  $('zHome').addEventListener('click',()=>flyTo(ST.h.lat,ST.h.lon,4));
+  $('zAll').addEventListener('click',()=>{MV.z=1;MV.cx=0;MV.cy=12;HILITE=null;renderLineInfo();reqMap();});
+  $('ptoggles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=b.dataset.p;SHOW.has(p)?SHOW.delete(p):SHOW.add(p);store.set('lines',[...SHOW]);
+    if(HILITE&&!SHOW.has(HILITE.p)){HILITE=null;renderLineInfo();}renderToggles();reqMap();});
 }
 function addPlace(q){
   if(!ST.mine.some(m=>same(m,q)))ST.mine.push({n:q.n,cc:q.cc,a:q.a,lat:q.lat,lon:q.lon,tz:q.tz});
-  PICK={...q};saveState();drawPeople();
+  PICK={...q};TAB='mine';saveState();drawPeople();
 }
 
 /* ---------- wiring ---------- */
@@ -25075,21 +25303,21 @@ function init(){
   loadState();
   attach('bCity',q=>{ST.b=q;ST.off=null;saveState();drawPeople();});
   attach('hCity',q=>{ST.h=q;saveState();drawPeople();});
-  attach('addCity',q=>addPlace(q));
+  attach('addCity',q=>{PICK={...q};HILITE=null;renderLineInfo();renderPick();flyTo(q.lat,q.lon,5);});
+  loadShow();renderToggles();wireMap();
   $('bDate').addEventListener('change',()=>{if($('bDate').value){ST.d=$('bDate').value;ST.off=null;saveState();drawPeople();}});
   $('bTime').addEventListener('change',()=>{if($('bTime').value){ST.t=$('bTime').value;ST.off=null;saveState();drawPeople();}});
   $('bOff').addEventListener('change',()=>{const v=parseFloat($('bOff').value);if(!isNaN(v)&&Math.abs(v)<=14){ST.off=v;saveState();drawPeople();}});
-  $('mapCanvas').addEventListener('click',e=>{
-    const r=$('mapCanvas').getBoundingClientRect(),lon=(e.clientX-r.left)/r.width*360-180,lat=MAPLAT-(e.clientY-r.top)/r.height*2*MAPLAT;
-    const {p:q,km}=nearest(lat,lon);
-    PICK=km<=250?{...q}:{n:`${Math.abs(lat).toFixed(1)}°${lat>=0?'N':'S'}, ${Math.abs(lon).toFixed(1)}°${lon>=0?'E':'W'}`,cc:'',a:'',lat:+lat.toFixed(2),lon:+lon.toFixed(2),tz:q.tz};
-    renderPick();drawMap();
-  });
   $('pick').addEventListener('click',e=>{const act=e.target.dataset&&e.target.dataset.act;if(!act||!PICK)return;
     if(act==='add')addPlace(PICK);
     if(act==='birth'){ST.b={...PICK};ST.off=null;saveState();drawPeople();}
     if(act==='home'){ST.h={...PICK};saveState();drawPeople();}});
-  $('relMine').addEventListener('click',e=>{const i=e.target.dataset&&e.target.dataset.rm;if(i===undefined)return;ST.mine.splice(+i,1);saveState();drawPeople();});
+  $('placeGrid').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.dataset.rm!==undefined){ST.mine.splice(+t.dataset.rm,1);saveState();drawPeople();return;}
+    if(t.dataset.show){const [la,lo]=t.dataset.show.split(',').map(Number);const hit=ST.mine.find(m=>m.lat===la&&m.lon===lo)||[...BEST,...TOUGH].map(x=>x.c).find(c=>c.lat===la&&c.lon===lo);
+      if(hit){PICK={...hit};HILITE=null;renderLineInfo();renderPick();}flyTo(la,lo,5);$('mapCard').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}});
+  document.querySelector('#v-relocation .seg').addEventListener('click',e=>{const t=e.target.closest('button[data-tab]');if(!t)return;TAB=t.dataset.tab;renderTabs();});
+  document.querySelector('#v-relocation .seg').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const T=['best','mine','tough'],i=(T.indexOf(TAB)+(e.key==='ArrowRight'?1:2))%3;TAB=T[i];renderTabs();document.querySelector(`[data-tab="${TAB}"]`).focus();});
   $('sqPrice').addEventListener('input',drawSquare);$('sqUnit').addEventListener('change',drawSquare);
   $('chSym').addEventListener('change',()=>{feedMode='';startFeed();});$('chAnchor').addEventListener('change',drawChart);
   window.addEventListener('hashchange',route);
