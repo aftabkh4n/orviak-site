@@ -264,6 +264,15 @@ details.fold summary:hover{color:var(--ink)}
 .runner b{font-family:var(--display); font-size:15.5px}
 .runner small{display:block; color:var(--muted); font-size:12px; font-weight:400}
 .runner em{font-style:normal; font-family:var(--mono); font-weight:700; color:#86EFAC}
+.intro{background:linear-gradient(120deg,rgba(74,222,128,0.12),rgba(34,211,238,0.08) 50%,rgba(167,139,250,0.14)); border-color:rgba(255,255,255,0.2)}
+.steps{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0,1fr); gap:10px}
+@media (min-width:760px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.steps li{display:flex; gap:12px; align-items:flex-start; font-size:15px}
+.steps b,.stepno{flex:none; width:30px; height:30px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:14px; color:#04121A; background-image:var(--grad)}
+.stepno{margin-right:10px; vertical-align:middle; position:relative; top:-2px}
+.word{font-family:var(--display); font-weight:600; font-size:16px}
+.word.pos{color:#86EFAC} .word.neg{color:#FCA5A5} .word.neu{color:#CBD5E1}
+@media (min-width:1040px){ #aroundCard .around{grid-template-columns:minmax(0,280px) minmax(0,1fr)} #v-relocation .around{grid-template-columns:minmax(0,280px) minmax(0,1fr)} }
 /* tablet: tab bar moves to the top, panels pair up */
 @media (min-width:760px){
   .shell{padding:22px 24px 40px; gap:20px}
@@ -377,8 +386,16 @@ details.fold summary:hover{color:var(--ink)}
 
   <!-- RELOCATION -->
   <section class="view cols2 stack-md" id="v-relocation">
-    <div class="card">
-      <h2>Birth details</h2>
+    <div class="card span2 intro">
+      <h2>Where in the world is best for you?</h2>
+      <ol class="steps">
+        <li><b>1</b><span>Enter your birth date, time and place below.</span></li>
+        <li><b>2</b><span>See the best country for you, checked against safety, visas, jobs and quality of life.</span></li>
+        <li><b>3</b><span>Type any country you are thinking about to see if it is better than where you live now.</span></li>
+      </ol>
+    </div>
+    <div class="card span2">
+      <h2><span class="stepno">1</span>Your birth details</h2>
       <div class="row">
         <label for="bDate">Date<input id="bDate" type="date" value="2000-01-01"></label>
         <label for="bTime">Local time<input id="bTime" type="time" value="12:00"></label>
@@ -395,26 +412,17 @@ details.fold summary:hover{color:var(--ink)}
       <details class="fold"><summary>Planet positions at birth</summary><div class="scroll"><table id="skyTable"></table></div></details>
     </div>
 
-    <div class="card" id="aroundCard">
-      <h2 id="aroundTitle">Around you</h2>
-      <div class="around">
-        <div class="compass" id="compass" role="img" aria-label="Compass of supportive and demanding directions from where you live"></div>
-        <div class="dirs" id="dirs"></div>
-      </div>
-      <div id="homeCard"></div>
-    </div>
-
     <div class="card span2" id="moveCard">
       <div class="maphead">
-        <h2>Thinking of moving?</h2>
-        <label for="moveTo" class="mapsearch">Which country, or city, are you considering?<div class="ac"><input id="moveTo" type="text" role="combobox" aria-expanded="false" aria-controls="moveToList" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a country, e.g. Portugal"><ul id="moveToList" class="aclist" role="listbox" hidden></ul></div></label>
+        <h2><span class="stepno">2</span>Your best country</h2>
+        <label for="moveTo" class="mapsearch">Check a country you are thinking about<div class="ac"><input id="moveTo" type="text" role="combobox" aria-expanded="false" aria-controls="moveToList" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a country, e.g. Portugal"><ul id="moveToList" class="aclist" role="listbox" hidden></ul></div></label>
       </div>
       <div class="allround" id="allround"></div>
       <div class="rankwrap">
         <div class="maphead">
-          <h3>Best countries for you</h3>
+          <h3>Other good countries for you</h3>
           <div class="seg" role="tablist" aria-label="Which countries to rank">
-            <button type="button" role="tab" data-rmode="real" aria-selected="true">Realistic for a family</button>
+            <button type="button" role="tab" data-rmode="real" aria-selected="true">Safe, family-friendly</button>
             <button type="button" role="tab" data-rmode="all" aria-selected="false">All countries</button>
           </div>
         </div>
@@ -429,9 +437,18 @@ details.fold summary:hover{color:var(--ink)}
       </details>
     </div>
 
+    <div class="card span2" id="aroundCard">
+      <h2 id="aroundTitle">Around you</h2>
+      <div class="around">
+        <div class="compass" id="compass" role="img" aria-label="Compass of supportive and demanding directions from where you live"></div>
+        <div class="dirs" id="dirs"></div>
+      </div>
+      <div id="homeCard"></div>
+    </div>
+
     <div class="card span2" id="mapCard">
       <div class="maphead">
-        <h2>Your lines across the world</h2>
+        <h2><span class="stepno">4</span>Explore the map</h2>
         <label for="addCity" class="mapsearch"><span class="sr">Find a place</span><div class="ac"><input id="addCity" type="text" role="combobox" aria-expanded="false" aria-controls="addCityList" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Find any city, or tap the map"><ul id="addCityList" class="aclist" role="listbox" hidden></ul></div></label>
       </div>
       <div class="ptoggles" id="ptoggles" role="group" aria-label="Planet lines to show"></div>
@@ -443,7 +460,7 @@ details.fold summary:hover{color:var(--ink)}
           <button type="button" id="zHome" aria-label="Show where I live">⌂</button>
           <button type="button" id="zAll" aria-label="Show the whole world">⤢</button>
         </div>
-        <p class="maphint">Drag to move · pinch or scroll to zoom · tap a line or a place</p>
+        <p class="maphint">Green and pink lines bring luck, red and purple lines bring challenges. Tap anywhere to read it.</p>
       </div>
       <div id="lineInfo" class="lineinfo" hidden></div>
       <div id="pick" hidden></div>
@@ -451,7 +468,7 @@ details.fold summary:hover{color:var(--ink)}
 
     <div class="card span2">
       <div class="maphead">
-        <h2>Places for you</h2>
+        <h2><span class="stepno">5</span>More cities for you</h2>
         <div class="seg" role="tablist" aria-label="Place lists">
           <button type="button" role="tab" id="tabBest" data-tab="best" aria-selected="true">Best matches</button>
           <button type="button" role="tab" id="tabMine" data-tab="mine" aria-selected="false">Your places</button>
@@ -460,7 +477,7 @@ details.fold summary:hover{color:var(--ink)}
       </div>
       <p class="note" id="tabNote"></p>
       <div class="pgrid" id="placeGrid" role="tabpanel"></div>
-      <p class="note">A planet counts for a place when it was rising, setting, overhead or underfoot there at your birth moment, within 8°. Jupiter, Venus, the Sun, the Moon and Mercury count as supportive. Mars, Saturn and the lunar nodes count as demanding. Directions come from where each planet stood in the sky, seen from where you live, at your birth moment.</p>
+      <details class="fold"><summary>How the stars part works</summary><p class="note">A planet affects a place when it was rising, setting, overhead or underfoot there at the moment you were born. Jupiter, Venus, the Sun, the Moon and Mercury bring luck. Mars, Saturn and the lunar nodes bring challenges. Directions come from where each planet stood in your sky, seen from where you live.</p></details>
     </div>
   </section>
 
@@ -25178,7 +25195,7 @@ const PCLR={Sun:'#FBBF24',Moon:'#E2E8F0',Mercury:'#22D3EE',Venus:'#F472B6',Jupit
 const PORDER=['Jupiter','Venus','Sun','Moon','Mercury','Mars','Saturn','Rahu','Ketu'];
 const ANAME={ASC:'rising line',DSC:'setting line',MC:'overhead line',IC:'underfoot line'};
 const ASHORT={ASC:'AS',DSC:'DS',MC:'MC',IC:'IC'};
-const VLAB={pos:'Supportive',neg:'Demanding',neu:'Quiet'};
+const VLAB={pos:'Good for you',neg:'Hard for you',neu:'Neutral'};
 const strength=o=>o<=2?'strong':o<=5?'clear':'mild';
 const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
 const R_KM=6371;
@@ -25189,15 +25206,15 @@ const DIRS=['N','NE','E','SE','S','SW','W','NW'];
 const dirOf=b=>DIR8[Math.round(n360(b)/45)%8];
 function placeCard(c,r,opts={}){
   const hits=[...r.hits].sort((x,y)=>x.orb-y.orb),good=hits.filter(h=>WEIGHT[h.planet]>0),bad=hits.filter(h=>WEIGHT[h.planet]<0);
-  const li=h=>`<li><span class="gl" style="color:${PCLR[h.planet]}">${GLYPH[h.planet]}</span><span>${cap(PTHEME[h.planet])} ${ATHEME[h.angle]} <small>${h.planet} ${ANAME[h.angle]}, ${strength(h.orb)}</small></span></li>`;
+  const li=h=>`<li><span class="gl" style="color:${PCLR[h.planet]}">•</span><span>${cap(PTHEME[h.planet])} ${ATHEME[h.angle]}</span></li>`;
   const pct=Math.max(2,Math.min(98,50+r.score/7*50));
   const where=c.cc?esc((c.a?c.a+', ':'')+country(c.cc)):(opts.sub||'');
   return `<div class="pc ${r.verdict}${opts.picked?' picked':''}">
-<div class="pc-head"><div><b>${esc(c.n)}</b><span class="where">${where}${opts.dist?' · '+opts.dist:''}</span></div><div class="badge"><strong>${r.score>0?'+':''}${r.score.toFixed(1)}</strong><small>${VLAB[r.verdict]}</small></div></div>
+<div class="pc-head"><div><b>${esc(c.n)}</b><span class="where">${where}${opts.dist?' · '+opts.dist:''}</span></div><div class="badge"><span class="word ${r.verdict}">${VLAB[r.verdict]}</span></div></div>
 <div class="meter" aria-hidden="true"><i style="left:${pct}%"></i></div>
-${good.length?`<div class="good"><h4>Good for</h4><ul>${good.map(li).join('')}</ul></div>`:''}
+${good.length?`<div class="good"><h4>Good for you</h4><ul>${good.map(li).join('')}</ul></div>`:''}
 ${bad.length?`<div class="watch"><h4>Watch out for</h4><ul>${bad.map(li).join('')}</ul></div>`:''}
-${hits.length?'':'<p class="quiet">No planet close to an angle here. A neutral, quiet place for this chart.</p>'}
+${hits.length?'':'<p class="quiet">Nothing special here for you, good or bad.</p>'}
 ${opts.actions||''}</div>`;
 }
 let lastSky=null,BEST=[],TOUGH=[],TAB='best';
@@ -25218,8 +25235,8 @@ function renderTabs(){
   for(const id of ['tabBest','tabMine','tabTough']){const t=$(id);t.setAttribute('aria-selected',String(t.dataset.tab===TAB));}
   $('tabMine').textContent=`Your places${ST.mine.length?' ('+ST.mine.length+')':''}`;
   const g=$('placeGrid'),act=(x)=>`<div class="btnrow"><button type="button" data-show="${x.c.lat},${x.c.lon}">Show on map</button></div>`;
-  if(TAB==='best'){$('tabNote').textContent='The strongest supportive places among the world\'s 4,000 largest cities, kept at least 700 km apart.';g.innerHTML=BEST.map(x=>placeCard(x.c,x.r,{actions:act(x)})).join('');}
-  if(TAB==='tough'){$('tabNote').textContent='The places where demanding lines are strongest for you, among the same 4,000 cities.';g.innerHTML=TOUGH.map(x=>placeCard(x.c,x.r,{actions:act(x)})).join('');}
+  if(TAB==='best'){$('tabNote').textContent='Cities around the world where your stars are strongest.';g.innerHTML=BEST.map(x=>placeCard(x.c,x.r,{actions:act(x)})).join('');}
+  if(TAB==='tough'){$('tabNote').textContent='Cities where your stars are most difficult.';g.innerHTML=TOUGH.map(x=>placeCard(x.c,x.r,{actions:act(x)})).join('');}
   if(TAB==='mine'){$('tabNote').textContent='Places you added. They stay in this browser.';
     g.innerHTML=ST.mine.length?ST.mine.map((m,i)=>placeCard(m,cityLines(lastSky,m.lat,m.lon),{actions:`<div class="btnrow"><button type="button" data-show="${m.lat},${m.lon}">Show on map</button><button type="button" data-rm="${i}" aria-label="Remove ${esc(m.n)}">Remove</button></div>`})).join('')
       :'<div class="empty">No places yet. Find a city with the search box above the map, or tap the map and choose Add to my places.</div>';}
@@ -25256,43 +25273,43 @@ function renderMove(){
   const E=evalMove(lastSky,t);if(!E){out.innerHTML='<div class="empty">No cities found for that place.</div>';return;}
   const nm=esc(moveName(t)),hn=esc(ST.h.n);
   const head=E.verdict==='pos'?`${nm} looks better for you than ${hn}`:E.verdict==='neg'?`${nm} looks harder for you than ${hn}`:`${nm} reads about the same as ${hn}`;
-  const dirTxt=E.km<150?'':` It lies ${kmTxt(E.km)} to the ${dirOf(E.brg)} of ${hn}, ${E.sec>0.5?'a supportive direction':E.sec<-0.5?'a demanding direction':'a neutral direction'} in your chart.`;
-  const cnt=E.rows.length>1?` Based on its ${E.rows.length} largest cities.`:'';
+  const dirTxt='';
+  const cnt='';
   const tag=v=>`<span class="pill ${v}">${v==='pos'?'Better':v==='neg'?'Harder':'Similar'}</span>`;
-  const line=(x,good)=>x?`<span class="gl" style="color:${PCLR[x.h.planet]}">${GLYPH[x.h.planet]}</span> ${x.h.planet} ${ANAME[x.h.angle]}${E.rows.length>1?' near '+esc(x.c.n):''}: ${PTHEME[x.h.planet]}.`:'';
+  const line=(x,good)=>x?`${cap(PTHEME[x.h.planet])}${E.rows.length>1?', strongest around '+esc(x.c.n):''}.`:'';
   const areas=E.areas.map(A=>{let txt='';
-    if(A.v==='pos')txt=line(A.best,true);
-    else if(A.v==='neg')txt=A.worst?'Watch '+line(A.worst,false):'Weaker here than in '+hn+'.';
-    else txt=A.best&&A.best.h.score>0.5?line(A.best,true)+(A.worst?' Also '+line(A.worst,false):''):A.worst?'Watch '+line(A.worst,false):'No strong line either way. Much like '+hn+'.';
-    if(A.hs.net>0.5&&A.v!=='pos')txt+=` ${hn} already supports this.`;
+    if(A.v==='pos')txt='Good: '+line(A.best,true);
+    else if(A.v==='neg')txt=A.worst?'Be careful: '+line(A.worst,false):'Weaker here than in '+hn+'.';
+    else txt=A.best&&A.best.h.score>0.5?'Good: '+line(A.best,true)+(A.worst?' But: '+line(A.worst,false):''):A.worst?'Be careful: '+line(A.worst,false):'About the same as '+hn+'.';
+    if(A.hs.net>0.5&&A.v!=='pos')txt+=` ${hn} is already good for this.`;
     return `<div class="area"><div class="area-top"><b>${A.name}</b>${tag(A.v)}</div><p>${txt}</p></div>`;}).join('');
-  const chip=x=>`<button type="button" class="${x.r.verdict}" data-show="${x.c.lat},${x.c.lon}">${esc(x.c.n)} <em>${x.r.score>0?'+':''}${x.r.score.toFixed(1)}</em></button>`;
+  const chip=x=>`<button type="button" class="${x.r.verdict}" data-show="${x.c.lat},${x.c.lon}">${esc(x.c.n)}</button>`;
   const bestC=E.sorted.filter(x=>x.r.score>0.3).slice(0,4),hardC=[...E.sorted].reverse().filter(x=>x.r.score<-0.6).slice(0,3);
   const tcc=t.kind==='country'?t.cc:t.cc,ts=safeOf(tcc),hs=safeOf(ST.h.cc),tf=famOf(tcc),srcL=k=>k&&PRAC.src[k]?` <a href="${PRAC.src[k][1]}" target="_blank" rel="noopener">Source</a>`:'';
-  const alert=ts&&ts.lv>=3?`<div class="alert"><span aria-hidden="true">⚠</span><div><b>Current situation: ${SAFE_LAB[ts.lv]} (Level ${ts.lv}).</b> The US State Department advisory for ${esc(t.kind==='country'?t.n:country(t.cc))} was last updated ${fmtD(ts.d)}.${PRAC.fam[tcc]&&PRAC.fam[tcc][2]==='gulf'?' It cites the risk of armed conflict in the region.':''} Whatever the chart says, check this before planning a move with family.${srcL(PRAC.fam[tcc]&&PRAC.fam[tcc][2]==='gulf'?'gulf':'state')}</div></div>`:'';
+  const alert=ts&&ts.lv>=3?`<div class="alert"><span aria-hidden="true">⚠</span><div><b>Not safe right now.</b> The US government advises people to ${ts.lv>=4?'not travel to':'think again before travelling to'} ${esc(t.kind==='country'?t.n:country(t.cc))}${PRAC.fam[tcc]&&PRAC.fam[tcc][2]==='gulf'?' because of the risk of war in the region':''} (updated ${fmtD(ts.d)}). Check this before planning a move with family.${srcL(PRAC.fam[tcc]&&PRAC.fam[tcc][2]==='gulf'?'gulf':'state')}</div></div>`:'';
   const prac=`<div class="prac">
-<div class="pbox"><h3>Safety today</h3><div class="row2">${esc(t.kind==='country'?t.n:country(t.cc))} ${safeBdg(tcc)}</div><div class="row2">${hn} ${safeBdg(ST.h.cc)}</div><p>US State Department advisory levels, 1 (safest) to 4.${ts?' Updated '+fmtD(ts.d)+'.':''}${srcL('state')}</p></div>
-<div class="pbox"><h3>Moving with family</h3><div class="row2">${famBdg(tcc)}</div><p>${tf?esc(tf.note)+srcL(tf.src):'Ninefold has no note for this country yet. Check its official immigration website for work routes that include a spouse and children.'}</p></div>
+<div class="pbox"><h3>Is it safe?</h3><div class="row2">${esc(t.kind==='country'?t.n:country(t.cc))} ${safeBdg(tcc)}</div><div class="row2">${hn} ${safeBdg(ST.h.cc)}</div><p>Based on US government travel advice${ts?', updated '+fmtD(ts.d):''}.${srcL('state')}</p></div>
+<div class="pbox"><h3>Can your family move there?</h3><div class="row2">${famBdg(tcc)}</div><p>${tf?esc(tf.note)+srcL(tf.src):'Ninefold has no note for this country yet. Check its official immigration website for work routes that include a spouse and children.'}</p></div>
 </div>`;
   out.innerHTML=`<div class="mv">${alert}
-<div class="mv-head ${E.verdict}"><div><h3>${head}</h3><p>${ts&&ts.lv>=3&&E.verdict==='pos'?'By your chart it is stronger, but see the current situation above. ':''}${tf&&tf.t==='C'&&E.verdict==='pos'?'The chart favours it, but moving there with family is hard right now. ':''}${E.verdict==='pos'?'Your supportive lines run stronger there.':E.verdict==='neg'?'Demanding lines weigh more there than where you live now.':'Neither place has much stronger lines for you.'}${dirTxt}${cnt}</p></div>
-<div class="vs"><div><b style="color:${E.home.score>0.6?'#86EFAC':E.home.score<-0.6?'#FCA5A5':'#B6C2D9'}">${E.home.score>0?'+':''}${E.home.score.toFixed(1)}</b><small>${hn}</small></div><div><b style="color:${E.score>0.6?'#86EFAC':E.score<-0.6?'#FCA5A5':'#B6C2D9'}">${E.score>0?'+':''}${E.score.toFixed(1)}</b><small>${esc(t.kind==='country'?t.n:t.n)}</small></div></div></div>
+<div class="mv-head ${E.verdict}"><div><h3>${head}</h3><p>${ts&&ts.lv>=3&&E.verdict==='pos'?'Your stars are better there, but read the safety warning above. ':''}${tf&&tf.t==='C'&&E.verdict==='pos'?'Your stars like it, but moving there with family is hard right now. ':''}${E.verdict==='pos'?'Your stars are stronger there than where you live now.':E.verdict==='neg'?'Your stars are weaker there than where you live now.':'Your stars are about the same in both places.'}${dirTxt}${cnt}</p></div>
+<div class="vs"><div><b class="word ${E.home.score>0.6?'pos':E.home.score<-0.6?'neg':'neu'}">${E.home.score>0.6?'Good':E.home.score<-0.6?'Hard':'Neutral'}</b><small>${hn}</small></div><div><b class="word ${E.score>0.6?'pos':E.score<-0.6?'neg':'neu'}">${E.score>0.6?'Good':E.score<-0.6?'Hard':'Neutral'}</b><small>${esc(t.n)}</small></div></div></div>
 ${prac}
 <div class="areas">${areas}</div>
-${E.rows.length>1?`<div class="two"><div><h3>Best cities for you there</h3><div class="mini">${bestC.length?bestC.map(chip).join(''):'<span class="note">No city there scores clearly supportive.</span>'}</div></div><div><h3>Go easy on</h3><div class="mini">${hardC.length?hardC.map(chip).join(''):'<span class="note">No city there scores clearly demanding.</span>'}</div></div></div>`:''}
+${E.rows.length>1?`<div class="two"><div><h3>Best cities for you there</h3><div class="mini">${bestC.length?bestC.map(chip).join(''):'<span class="note">No city there stands out for you.</span>'}</div></div><div><h3>Cities to avoid</h3><div class="mini">${hardC.length?hardC.map(chip).join(''):'<span class="note">None.</span>'}</div></div></div>`:''}
 </div>`;
 }
 function setMove(t){const k=t.kind==='country'?'c:'+t.cc:'p:'+t.lat+','+t.lon;ST.moves=[t,...(ST.moves||[]).filter(x=>(x.kind==='country'?'c:'+x.cc:'p:'+x.lat+','+x.lon)!==k)].slice(0,5);saveState();renderMove();
   if(t.kind!=='country'){PICK={...t};renderPick();flyTo(t.lat,t.lon,5);}else{const c=places().find(q=>q.cc===t.cc);if(c){flyTo(c.lat,c.lon,3);}}}
 const PRAC={"safe": {"AF": [4, "2026-02-20"], "AL": [2, "2026-08-26"], "DZ": [2, "2026-08-25"], "AD": [1, "2026-05-21"], "AO": [2, "2026-03-05"], "AI": [1, "2026-05-22"], "AG": [1, "2026-05-20"], "AR": [1, "2026-07-10"], "AM": [2, "2025-09-05"], "AW": [1, "2026-08-20"], "AU": [1, "2026-08-18"], "AT": [1, "2026-08-21"], "AZ": [3, "2026-04-28"], "BS": [2, "2026-07-28"], "BH": [3, "2026-10-23"], "BD": [2, "2026-07-30"], "BB": [1, "2026-04-10"], "BY": [4, "2025-12-29"], "BE": [2, "2026-07-23"], "BZ": [2, "2026-03-12"], "BJ": [2, "2026-01-07"], "BM": [1, "2026-04-10"], "BT": [1, "2026-09-04"], "BO": [2, "2026-08-18"], "BA": [2, "2026-08-27"], "BW": [2, "2026-06-17"], "BR": [2, "2026-08-31"], "VG": [1, "2026-05-22"], "BN": [1, "2026-05-14"], "BG": [1, "2025-10-09"], "BF": [4, "2026-05-04"], "MM": [4, "2026-05-08"], "BI": [3, "2025-04-29"], "CV": [1, "2025-12-18"], "KH": [2, "2026-09-15"], "CM": [2, "2026-05-15"], "CA": [1, "2026-06-05"], "KY": [1, "2026-05-21"], "CF": [4, "2026-01-15"], "TD": [4, "2026-04-28"], "CL": [2, "2026-08-19"], "CN": [2, "2026-10-19"], "CO": [3, "2026-03-31"], "KM": [2, "2026-01-12"], "CR": [2, "2026-04-02"], "CI": [2, "2026-02-18"], "HR": [1, "2026-05-18"], "CU": [2, "2025-05-07"], "CW": [1, "2026-09-09"], "CY": [3, "2026-03-03"], "CZ": [1, "2026-01-08"], "CD": [4, "2026-07-15"], "DK": [2, "2024-09-17"], "DJ": [2, "2025-03-06"], "DM": [1, "2026-05-20"], "DO": [2, "2025-06-12"], "EC": [2, "2026-08-18"], "EG": [2, "2025-07-15"], "SV": [1, "2026-06-25"], "GQ": [2, "2025-10-27"], "ER": [2, "2023-07-31"], "EE": [1, "2026-03-31"], "SZ": [2, "2026-07-10"], "ET": [3, "2026-08-27"], "FK": [1, "2025-05-08"], "FM": [1, "2026-07-07"], "FJ": [1, "2024-12-02"], "FI": [1, "2026-03-13"], "FR": [2, "2026-10-21"], "GF": [1, "2026-07-08"], "PF": [1, "2024-12-02"], "GA": [2, "2026-03-30"], "GE": [1, "2025-03-13"], "DE": [2, "2025-05-13"], "GH": [2, "2026-07-07"], "GI": [2, "2026-09-09"], "GR": [1, "2025-10-23"], "GL": [2, "2024-10-29"], "GD": [2, "2026-01-05"], "GP": [1, "2026-08-20"], "GT": [3, "2026-03-12"], "GN": [2, "2026-02-25"], "GW": [3, "2025-12-11"], "GY": [3, "2026-08-26"], "HT": [4, "2026-07-10"], "HN": [3, "2026-08-25"], "HK": [2, "2026-09-04"], "HU": [1, "2026-04-15"], "IS": [1, "2026-05-05"], "IN": [2, "2025-06-16"], "ID": [2, "2026-07-07"], "IR": [4, "2026-10-23"], "IQ": [4, "2026-10-23"], "IE": [1, "2026-03-20"], "IM": [2, "2026-09-10"], "IL": [3, "2026-10-23"], "IT": [2, "2026-09-10"], "JM": [2, "2026-06-23"], "JP": [1, "2025-05-15"], "JO": [3, "2026-10-23"], "KZ": [1, "2026-08-18"], "KE": [3, "2026-10-19"], "KI": [1, "2024-12-02"], "XK": [2, "2026-08-25"], "KW": [3, "2026-10-23"], "LA": [2, "2026-07-28"], "LV": [1, "2026-04-01"], "LB": [4, "2026-10-23"], "LS": [2, "2026-06-17"], "LR": [2, "2025-12-11"], "LY": [4, "2026-08-31"], "LI": [1, "2026-08-18"], "LT": [1, "2026-04-28"], "LU": [1, "2026-04-08"], "MO": [2, "2026-09-04"], "MG": [2, "2025-12-04"], "MW": [2, "2026-05-14"], "MY": [1, "2026-02-22"], "MV": [2, "2025-10-07"], "ML": [4, "2026-06-08"], "MT": [1, "2026-07-09"], "MH": [1, "2026-05-21"], "MQ": [1, "2026-08-20"], "MR": [3, "2026-08-18"], "MU": [2, "2025-12-08"], "MX": [2, "2026-05-29"], "MD": [2, "2026-07-07"], "MC": [2, "2025-05-28"], "MN": [1, "2026-07-29"], "ME": [1, "2026-08-27"], "MS": [1, "2026-07-07"], "MA": [2, "2026-09-04"], "MZ": [2, "2026-08-21"], "NA": [2, "2026-05-15"], "NR": [1, "2024-12-02"], "NP": [2, "2026-09-04"], "NL": [2, "2026-08-18"], "NC": [2, "2026-05-21"], "NZ": [1, "2026-04-29"], "NI": [3, "2026-05-14"], "NE": [4, "2026-07-09"], "NG": [3, "2026-06-12"], "KP": [4, "2025-04-29"], "MK": [1, "2026-09-10"], "NO": [1, "2026-07-06"], "OM": [3, "2026-10-23"], "PK": [3, "2026-06-16"], "PW": [1, "2026-01-07"], "PA": [2, "2026-08-19"], "PG": [3, "2025-04-29"], "PY": [1, "2026-08-19"], "PE": [2, "2026-09-04"], "PH": [2, "2026-09-01"], "PL": [1, "2025-06-05"], "PT": [1, "2025-12-23"], "QA": [3, "2026-10-23"], "CG": [2, "2024-10-02"], "RO": [1, "2025-10-14"], "RU": [4, "2025-12-29"], "RW": [3, "2026-06-04"], "BL": [1, "2026-08-20"], "KN": [1, "2026-07-07"], "LC": [1, "2026-07-10"], "MF": [1, "2026-08-14"], "VC": [1, "2026-07-07"], "WS": [1, "2026-07-07"], "SM": [2, "2026-09-10"], "ST": [2, "2026-09-04"], "SA": [3, "2026-10-23"], "SN": [1, "2025-12-01"], "RS": [2, "2026-08-27"], "SC": [1, "2025-12-09"], "SL": [2, "2025-09-15"], "SG": [1, "2026-03-09"], "SX": [1, "2026-08-24"], "SK": [1, "2026-02-12"], "SI": [1, "2026-05-15"], "SB": [2, "2025-04-29"], "SO": [4, "2026-05-21"], "ZA": [2, "2025-05-27"], "KR": [1, "2025-05-28"], "SS": [4, "2026-05-17"], "ES": [2, "2026-08-01"], "LK": [2, "2025-10-14"], "SD": [4, "2026-05-15"], "SR": [1, "2026-09-08"], "SE": [2, "2026-05-18"], "CH": [1, "2026-08-14"], "SY": [4, "2026-10-23"], "TW": [1, "2025-11-25"], "TJ": [2, "2026-09-04"], "TZ": [2, "2026-10-16"], "TH": [1, "2026-07-07"], "GM": [2, "2026-01-16"], "KG": [1, "2026-02-10"], "TL": [2, "2026-05-21"], "TG": [2, "2026-03-09"], "TO": [1, "2024-12-02"], "TT": [3, "2026-04-13"], "TN": [2, "2026-05-21"], "TR": [2, "2026-06-09"], "TM": [1, "2026-08-21"], "TC": [2, "2026-07-07"], "TV": [1, "2024-12-02"], "UG": [4, "2026-06-04"], "UA": [4, "2026-08-28"], "AE": [3, "2026-10-23"], "GB": [2, "2026-09-09"], "UY": [2, "2026-07-28"], "UZ": [1, "2026-01-26"], "VU": [1, "2025-05-22"], "VA": [2, "2026-09-10"], "VE": [3, "2026-06-27"], "VN": [1, "2026-06-24"], "YE": [4, "2026-10-23"], "ZM": [1, "2023-07-31"], "ZW": [2, "2023-06-27"], "PS": [4, "2026-08-26"]}, "fam": {"DE": ["A", "EU Blue Card: your spouse can work and needs no German. 2026 salary from €50,700, or €45,934 for IT and shortage jobs.", "de"], "NL": ["A", "Highly skilled migrant permit: family can join you. 2026 salary from €5,942 a month (age 30+) or €4,357 (under 30), with a recognised sponsor employer.", "nl"], "IE": ["A", "Critical Skills Employment Permit from €40,904 a year (March 2026), and family can join. Ireland is tightening family reunification rules in 2026.", "ie"], "NZ": ["A", "Skilled Migrant Category residence includes your partner and children; new pathways opened from August 2026.", "nz"], "MY": ["A", "Employment Pass: from 1 June 2026 every Employment Pass category can apply for dependant passes. Salary minimums went up in 2026.", "my"], "CA": ["B", "Express Entry permanent residence includes your spouse and children, but Canada has cut targets to 380,000 new permanent residents a year for 2026–2028.", "ca"], "GB": ["B", "Skilled Worker visa needs a degree-level job paying at least £41,700 a year; the standard wait for settlement is moving from 5 to 10 years.", "gb"], "AU": ["B", "Skilled and employer-sponsored visas include family, but the 2026–27 programme gives most places to people already in Australia, and salary minimums rose in July 2026.", "au"], "SG": ["B", "Spouse and children need a Dependant's Pass, which requires a fixed salary of at least S$6,000 a month.", "sg"], "JP": ["B", "Highly skilled and engineer work visas let your spouse and children join you; daily life and work usually need some Japanese.", null], "KR": ["B", "Skilled work visas (E-7) let your spouse and children join you; Korean helps a lot outside large companies.", null], "PT": ["C", "Family reunification is only possible after 2 years of legal residence, and citizenship now takes 10 years (in force since May 2026).", "pt"], "US": ["C", "Work visas are employer-sponsored and capped (H-1B is a lottery), and green-card waits are long for many nationalities.", null], "CH": ["C", "Work permits for non-EU citizens are limited by yearly quotas and go mostly to senior specialists.", null], "NO": ["B", "Skilled-worker permit lets your family join you; Norwegian helps for most jobs.", null], "DK": ["B", "Pay Limit and Positive List schemes let your family join you; Danish helps for most jobs.", null], "AT": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "BE": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "CZ": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "EE": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "ES": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "FI": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "FR": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "IT": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "LT": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "LU": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "LV": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "PL": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "SE": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "SK": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "SI": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "HR": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "GR": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "MT": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "RO": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "BG": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "HU": ["B", "EU Blue Card: your spouse and children can come with you and your spouse can work, but you need a qualifying job offer. Local language helps a lot for the job hunt.", "blue"], "AE": ["B", "Employees can usually sponsor a spouse and children, but the US currently advises reconsidering travel here because of the risk of armed conflict in the region (advisories updated 23 Oct 2026).", "gulf"], "QA": ["B", "Employees can usually sponsor a spouse and children, but the US currently advises reconsidering travel here because of the risk of armed conflict in the region (advisories updated 23 Oct 2026).", "gulf"], "SA": ["B", "Employees can usually sponsor a spouse and children, but the US currently advises reconsidering travel here because of the risk of armed conflict in the region (advisories updated 23 Oct 2026).", "gulf"], "KW": ["B", "Employees can usually sponsor a spouse and children, but the US currently advises reconsidering travel here because of the risk of armed conflict in the region (advisories updated 23 Oct 2026).", "gulf"], "BH": ["B", "Employees can usually sponsor a spouse and children, but the US currently advises reconsidering travel here because of the risk of armed conflict in the region (advisories updated 23 Oct 2026).", "gulf"], "OM": ["B", "Employees can usually sponsor a spouse and children, but the US currently advises reconsidering travel here because of the risk of armed conflict in the region (advisories updated 23 Oct 2026).", "gulf"]}, "src": {"state": ["US State Department travel advisories", "https://travel.state.gov/en/international-travel/travel-advisories.html"], "gulf": ["State Department updates advisories for 13 Middle East countries (Oct 2026)", "https://political.org/2026/10/26/state-department-updates-travel-advisories-for-13-middle-east-countries-as-houthi-attacks-intensify/"], "de": ["EU Blue Card, Federal Employment Agency", "https://www.arbeitsagentur.de/vor-ort/zav/working-and-living-in-germany/iss-en/issue-03-2026/blue-card"], "nl": ["IND business newsletter, 18 Dec 2025", "https://ind.nl/en/documents/01-2026/business-newsletter-18-december-2025.pdf"], "ie": ["What's happening in Irish immigration law in 2026, Lewis Silkin", "https://www.lewissilkin.com/en-ie/insights/2026/01/12/whats-happening-in-irish-immigration-law-in-2026"], "nz": ["Skilled Migrant Category changes, Immigration New Zealand", "https://www.immigration.govt.nz/about-us/news-centre/further-changes-to-the-skilled-migrant-category-to-come-into-effect-in-august-2026"], "my": ["Revised Employment Pass framework, MDEC", "https://www.mdec.my/expats/announcement/additional-information-on-the-revised-employment-pass-ep-framework"], "ca": ["Canada's immigration levels, IRCC", "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/immigration-system/levels.html"], "gb": ["UK earned settlement reforms, Morgan Lewis (Nov 2026)", "https://www.morganlewis.com/pubs/2026/11/uk-immigration-updates-earned-settlement-reforms-and-budget-immigration-measures"], "au": ["Federal Budget 2026–27 and immigration, Mondaq", "https://www.mondaq.com/australia/work-visas/1786450/federal-budget-2026-27-what-it-means-for-australian-immigration"], "sg": ["Dependant's Pass eligibility, Ministry of Manpower", "https://www.mom.gov.sg/passes-and-permits/dependants-pass/eligibility"], "pt": ["Portugal residency law changes, Global Citizen Solutions", "https://www.globalcitizensolutions.com/portugal-residency-law-changes/"]}, "asof": "1 December 2026"};
-const SAFE_LAB={1:'Normal precautions',2:'Increased caution',3:'Reconsider travel',4:'Do not travel'};
-const FAM_LAB={A:'Clear family route',B:'Family route possible',C:'Hard to move with family'};
+const SAFE_LAB={1:'Safe',2:'Mostly safe',3:'Risky right now',4:'Dangerous right now'};
+const FAM_LAB={A:'Easy to move with family',B:'Possible with a job offer',C:'Hard to move with family'};
 const safeOf=cc=>PRAC.safe[cc]?{lv:PRAC.safe[cc][0],d:PRAC.safe[cc][1]}:null;
 const famOf=cc=>PRAC.fam[cc]?{t:PRAC.fam[cc][0],note:PRAC.fam[cc][1],src:PRAC.fam[cc][2]}:null;
 const fmtD=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd)).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});};
 const realistic=cc=>{const a=safeOf(cc),f=famOf(cc);return!!(a&&a.lv<=2&&f&&f.t!=='C');};
-const safeBdg=cc=>{const a=safeOf(cc);return a?`<span class="bdg s${a.lv}" title="US State Department advisory, ${fmtD(a.d)}">Level ${a.lv} · ${SAFE_LAB[a.lv]}</span>`:'<span class="bdg s0">Safety not rated</span>';};
-const famBdg=cc=>{const f=famOf(cc);return f?`<span class="bdg f${f.t}">${FAM_LAB[f.t]}</span>`:'<span class="bdg f0">Family route not rated</span>';};
+const safeBdg=cc=>{const a=safeOf(cc);return a?`<span class="bdg s${a.lv}" title="US travel advice level ${a.lv}, ${fmtD(a.d)}">${SAFE_LAB[a.lv]}</span>`:'<span class="bdg s0">Safety unknown</span>';};
+const famBdg=cc=>{const f=famOf(cc);return f?`<span class="bdg f${f.t}">${FAM_LAB[f.t]}</span>`:'<span class="bdg f0">Family visa unknown</span>';};
 let RMODE='real';
 let RANK=[];
 const AREA_SHORT={MC:'career',ASC:'you personally',DSC:'relationships',IC:'home and family'};
@@ -25313,14 +25330,15 @@ function rankCountries(s){
 const LIFE={"hdi": {"DE": 0.959, "NL": 0.955, "IE": 0.949, "NZ": 0.938, "MY": 0.819, "CA": 0.939, "GB": 0.946, "AU": 0.958, "SG": 0.946, "JP": 0.925, "KR": 0.937, "PT": 0.89, "US": 0.938, "CH": 0.97, "NO": 0.97, "DK": 0.962, "AT": 0.93, "BE": 0.951, "CZ": 0.915, "EE": 0.905, "ES": 0.918, "FI": 0.948, "FR": 0.92, "IT": 0.915, "LT": 0.895, "LU": 0.922, "LV": 0.889, "PL": 0.906, "SE": 0.959, "SK": 0.88, "SI": 0.931, "HR": 0.889, "GR": 0.908, "MT": 0.924, "RO": 0.845, "BG": 0.845, "HU": 0.87, "AE": 0.94, "QA": 0.886, "SA": 0.9, "KW": 0.852, "BH": 0.899, "OM": 0.858}, "unemp": {"BE": [5.9, "Aug 2026"], "BG": [3.5, "Aug 2026"], "CZ": [3.2, "Aug 2026"], "DK": [5.9, "Aug 2026"], "DE": [4.0, "Aug 2026"], "EE": [8.0, "Aug 2026"], "IE": [5.0, "Aug 2026"], "GR": [7.4, "Aug 2026"], "ES": [10.0, "Aug 2026"], "FR": [8.2, "Aug 2026"], "HR": [4.3, "Aug 2026"], "IT": [6.2, "Aug 2026"], "LV": [7.3, "Aug 2026"], "LT": [6.1, "Aug 2026"], "LU": [7.3, "Aug 2026"], "HU": [4.7, "Aug 2026"], "MT": [3.4, "Aug 2026"], "NL": [4.0, "Aug 2026"], "AT": [6.7, "Aug 2026"], "PL": [3.4, "Aug 2026"], "PT": [5.7, "Aug 2026"], "RO": [6.4, "Aug 2026"], "SI": [3.4, "Aug 2026"], "SK": [5.7, "Aug 2026"], "FI": [10.3, "Aug 2026"], "SE": [8.7, "Aug 2026"], "NO": [4.5, "Aug 2026"], "US": [4.1, "Aug 2026"], "CA": [6.4, "Aug 2026"], "GB": [4.6, "Jul–Sep 2026"], "NZ": [5.7, "Jul–Sep 2026"], "MY": [2.9, "Sep 2026"], "SG": [2.0, "Sep 2026"], "AU": [4.4, "May 2026"], "KR": [2.5, "Oct 2026"]}, "bready": {"BE": 71.0, "BG": 70.0, "CA": 73.5, "HR": 73.7, "CZ": 73.9, "EE": 75.9, "GR": 69.3, "HU": 71.3, "IE": 72.5, "IT": 73.0, "KR": 78.2, "LV": 75.0, "MY": 65.7, "MT": 62.4, "NZ": 70.4, "PL": 70.3, "PT": 69.9, "RO": 70.2, "SG": 77.4, "SK": 72.3, "SI": 71.5, "ES": 73.6, "SE": 71.0, "GB": 74.1, "US": 73.2, "BH": 68.4}, "src": [["Human Development Report 2025, UNDP (HDI, 2023 data)", "https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Statistical_Annex_HDI_Table.pdf"], ["Eurostat unemployment, August 2026", "https://zpravy.kurzy.cz/876619-euro-area-unemployment-at-6-4-1-10-2026/"], ["OECD unemployment rates, September 2026", "https://www.oecd.org/en/data/insights/statistical-releases/2026/09/unemployment-rates-updated-september-2026.html"], ["ONS labour market, November 2026 (UK)", "https://www.thestar.com.my/news/world/2026/11/18/britain039s-unemployment-rate-at-46-pct-in-q3"], ["Stats NZ, September 2026 quarter", "https://www.interest.co.nz/economy/140940/new-zealand%E2%80%99s-jobless-rate-increased-57-september-quarter-174000-people-unemployed"], ["DOSM Malaysia, September 2026", "https://theedgemalaysia.com/node/825315"], ["Ministry of Manpower Singapore, 3Q 2026", "https://www.mom.gov.sg/newsroom/press-releases/2026/1030-labour-market-advance-release-3q-2026"], ["Australia and Korea unemployment", "https://www.economy.com/indicators/unemployment-rate"], ["World Bank Business Ready (B-READY) 2025", "https://openknowledge.worldbank.org/entities/publication/a35eb0e7-328a-46a3-8713-ce8ef8a7c9e3"]]};
 const clamp01=v=>Math.max(0,Math.min(100,v));
 const DIMS=[
- ['career','Career','chart: overhead lines',1.5],
- ['family','Family and home','chart: underfoot and partner lines',1.5],
- ['person','Personality','chart: rising lines',1],
- ['safety','Safety','US advisory level',1.5],
- ['move','Moving with family','visa routes',1.5],
- ['living','Living','UN Human Development Index',1],
- ['work','Work','unemployment rate',1],
- ['biz','Business','World Bank B-READY',1]];
+ ['career','Career','your stars',1.5],
+ ['family','Family life','your stars',1.5],
+ ['person','You as a person','your stars',1],
+ ['safety','Safety','today',1.5],
+ ['move','Moving with family','visas today',1.5],
+ ['living','Quality of life','health, schools, income',1],
+ ['work','Jobs','how easy to find work',1],
+ ['biz','Business','how easy to do business',1]];
+const WORD=v=>v>=80?'Excellent':v>=62?'Good':v>=45?'Okay':'Weak';
 function dimScores(x){
   const ch=v=>clamp01(50+v*14),A=x.area;
   const sf=safeOf(x.cc),fm=famOf(x.cc),h=LIFE.hdi[x.cc],u=LIFE.unemp[x.cc],b=LIFE.bready[x.cc];
@@ -25347,27 +25365,26 @@ function renderAllRound(){
   const ranked=DIMS.filter(([k])=>d[k]).map(([k])=>[k,d[k].v]).sort((a,b)=>b[1]-a[1]);
   const strong=ranked.slice(0,3).map(([k])=>names[k].toLowerCase()),weak=ranked.filter(([,v])=>v<55).slice(-2).map(([k])=>names[k].toLowerCase());
   const missing=DIMS.filter(([k])=>!d[k]).map(([,n])=>n.toLowerCase());
-  const rows=DIMS.map(([k,n,sub])=>{const s=d[k];return s?`<div class="dim"><span class="lab">${n}<small>${sub}</small></span><span class="bar"><i class="${s.v<40?'lo':s.v<60?'mid':''}" style="width:${Math.max(3,s.v).toFixed(0)}%"></i></span><span class="val">${s.t}</span></div>`
-    :`<div class="dim na"><span class="lab">${n}<small>${sub}</small></span><span class="bar"></span><span class="val">no data</span></div>`;}).join('');
-  el.innerHTML=`<h3>Best all-round for you</h3>
-<div class="ar-hero"><div class="ar-left"><span class="eyebrow">Your strongest overall match</span><h3 class="big2">${esc(top.x.n)}</h3>
-<div class="ar-score"><b>${Math.round(top.score)}</b><span>out of 100, from ${top.known} of 8 checks</span></div>
-<p>Strongest for ${strong.join(', ')}.${weak.length?' Weaker for '+weak.join(' and ')+'.':''} Best city for you there: ${esc(top.x.best.c.n)}.${missing.length?' No data for '+missing.join(' and ')+', so it is left out.':''}</p>
-<p>No country comes out best on every point. This is the best balance of your chart and today's practical conditions.</p>
+  const rows=DIMS.map(([k,n,sub])=>{const s=d[k];return s?`<div class="dim"><span class="lab">${n}<small>${sub}</small></span><span class="bar"><i class="${s.v<45?'lo':s.v<62?'mid':''}" style="width:${Math.max(3,s.v).toFixed(0)}%"></i></span><span class="val" title="${s.t}">${WORD(s.v)}</span></div>`
+    :`<div class="dim na"><span class="lab">${n}<small>${sub}</small></span><span class="bar"></span><span class="val">Unknown</span></div>`;}).join('');
+  el.innerHTML=`<div class="ar-hero"><div class="ar-left"><span class="eyebrow">Best overall for you</span><h3 class="big2">${esc(top.x.n)}</h3>
+<div class="ar-score"><b>${Math.round(top.score)}</b><span>out of 100 · ${top.score>=70?'Great match':top.score>=60?'Good match':'Fair match'}</span></div>
+<p><b>Best for:</b> ${strong.join(', ')}.${weak.length?'<br><b>Less strong for:</b> '+weak.join(' and ')+'.':''}<br><b>Best city for you:</b> ${esc(top.x.best.c.n)}.</p>
+<p>No country is perfect at everything. This one gives you the best mix of good stars and a safe, practical move.</p>
 <div class="btnrow"><button type="button" class="pri" data-ar="${top.x.cc}">Compare ${esc(top.x.n)} with ${esc(ST.h.n)}</button></div></div>
 <div class="dims">${rows}</div></div>
-<div class="runners">${L.slice(1,4).map((r,i)=>`<button type="button" class="runner" data-ar="${r.x.cc}"><span><b>${i+2}. ${esc(r.x.n)}</b><small>${DIMS.filter(([k])=>r.d[k]).map(([k])=>[k,r.d[k].v]).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k])=>names[k]).join(' · ')}</small></span><em>${Math.round(r.score)}</em></button>`).join('')}</div>`;
+<div class="runners">${L.slice(1,4).map((r,i)=>`<button type="button" class="runner" data-ar="${r.x.cc}"><span><b>${i+2}. ${esc(r.x.n)}</b><small>Best for ${DIMS.filter(([k])=>r.d[k]).map(([k])=>[k,r.d[k].v]).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k])=>names[k].toLowerCase()).join(' and ')}</small></span><em>${Math.round(r.score)}</em></button>`).join('')}</div>`;
 }
 function renderRank(){
   const cur=(ST.moves||[])[0],hc=ST.h.cc,pool=RMODE==='real'?RANK.filter(x=>realistic(x.cc)):RANK,top=pool.slice(0,6);
   for(const b of document.querySelectorAll('[data-rmode]'))b.setAttribute('aria-selected',String(b.dataset.rmode===RMODE));
   $('rankNote').textContent=RMODE==='real'
-    ?`Countries that are safe today (US advisory level 1 or 2) and have a known route for moving with a spouse and children, ranked by your birth chart (${pool.length} of ${RANK.length}). Tap one to compare it with ${ST.h.n}.`
-    :`Every country with at least five large cities, ranked by your birth chart alone (${RANK.length} countries). Safety and family routes are shown but not used to filter.`;
-  $('rankList').innerHTML=top.length?top.map((x,i)=>`<button type="button" class="rk" data-cc="${x.cc}" aria-pressed="${!!(cur&&cur.kind==='country'&&cur.cc===x.cc)}"><span class="no">${i+1}</span><b>${esc(x.n)}${x.cc===hc?'<span class="home">YOU LIVE HERE</span>':''}</b><em style="color:${x.score>0.6?'#86EFAC':x.score<-0.6?'#FCA5A5':'#B6C2D9'}">${x.score>0?'+':''}${x.score.toFixed(1)}</em><span class="why">${x.strong.length?'Strong for '+x.strong.slice(0,2).join(' and ')+'. ':''}${x.bestHit?`<span style="color:${PCLR[x.bestHit.h.planet]}">${GLYPH[x.bestHit.h.planet]}</span> ${x.bestHit.h.planet} ${ANAME[x.bestHit.h.angle]} near ${esc(x.bestHit.c.n)}.`:''} Best city: ${esc(x.best.c.n)}.</span><span class="bdgs">${safeBdg(x.cc)}${famBdg(x.cc)}</span></button>`).join('')
+    ?`Safe countries where your family can move with you, sorted by your stars. Tap one to compare it with ${ST.h.n}.`
+    :`Every country, sorted by your stars only. Safety and visas are not checked here.`;
+  $('rankList').innerHTML=top.length?top.map((x,i)=>`<button type="button" class="rk" data-cc="${x.cc}" aria-pressed="${!!(cur&&cur.kind==='country'&&cur.cc===x.cc)}"><span class="no">${i+1}</span><b>${esc(x.n)}${x.cc===hc?'<span class="home">YOU LIVE HERE</span>':''}</b><em class="word ${x.score>0.6?'pos':x.score<-0.6?'neg':'neu'}" style="font-size:13px">${x.score>0.6?'Strong':x.score<-0.6?'Hard':'Neutral'}</em><span class="why">${x.strong.length?'Good for '+x.strong.slice(0,2).join(' and ')+'. ':''}Best city: ${esc(x.best.c.n)}.</span><span class="bdgs">${safeBdg(x.cc)}${famBdg(x.cc)}</span></button>`).join('')
     :'<div class="empty">No country passes the safety and family checks yet.</div>';
   const hard=RANK.slice(-3).reverse();
-  $('rankHard').innerHTML=hard.length?'Hardest for you by chart: '+hard.map(x=>`<button type="button" data-cc="${x.cc}">${esc(x.n)}</button> (${x.score.toFixed(1)})`).join(', ')+'.':'';
+  $('rankHard').innerHTML=hard.length?'Hardest countries for your stars: '+hard.map(x=>`<button type="button" data-cc="${x.cc}">${esc(x.n)}</button>`).join(', ')+'.':'';
 }
 function lineSet(s){
   const L=[];
@@ -25409,19 +25426,19 @@ function renderAround(s){
     svg+=`<line x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${PCLR[p]}" stroke-opacity="0.75" stroke-width="1.6"></line><text x="${x2.toFixed(1)}" y="${(y2+5).toFixed(1)}" text-anchor="middle" font-size="15" fill="${PCLR[p]}">${GLYPH[p]}</text>`;}
   svg+=`<circle cx="${C}" cy="${C}" r="4" fill="#F8FAFC"></circle><text x="${C}" y="${C+20}" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" fill="#B6C2D9">${esc(h.n.length>16?h.n.slice(0,15)+'…':h.n)}</text></svg>`;
   $('compass').innerHTML=svg;
-  $('aroundTitle').textContent=`Around you in ${h.n}`;
+  $('aroundTitle').innerHTML=`<span class="stepno">3</span>Lucky directions from ${esc(h.n)}`;
   const order=[...Array(8).keys()].sort((a,b)=>sec[b]-sec[a]),best=order.filter(i=>sec[i]>0.5).slice(0,2),worst=order.reverse().filter(i=>sec[i]<-0.5).slice(0,2);
   const names=i=>who[i].filter(p=>p!=='Rahu'&&p!=='Ketu');
   const list=ps=>ps.map(p=>`<span style="color:${PCLR[p]}">${GLYPH[p]}</span> ${p}`).join(', ');
   let html='';
-  html+=best.length?best.map(i=>`<div class="dir pos"><span class="tag">GO ${DIRS[i]}</span><p>${cap(DIR8[i])} of ${esc(h.n)}${names(i).length?': '+list(names(i))+' '+(names(i).length>1?'sit':'sits')+' this way. Good for '+names(i).filter(p=>WEIGHT[p]>0).map(p=>PTHEME[p]).join('; ')+'.':' leans supportive.'}</p></div>`).join('')
-    :'<div class="dir neu"><span class="tag">EVEN</span><p>No direction stands out as supportive from here.</p></div>';
-  html+=worst.map(i=>`<div class="dir neg"><span class="tag">EASY ${DIRS[i]}</span><p>${cap(DIR8[i])}${names(i).length?': '+list(names(i))+'. Expect '+names(i).filter(p=>WEIGHT[p]<0).map(p=>PTHEME[p]).join('; ')+'.':' leans demanding.'}</p></div>`).join('');
+  html+=best.length?best.map(i=>{const g=names(i).filter(p=>WEIGHT[p]>0).map(p=>PTHEME[p]);return `<div class="dir pos"><span class="tag">LUCKY</span><p><b>${cap(DIR8[i])}</b> of ${esc(h.n)} is a lucky direction for you${g.length?': '+g.join('; '):''}.</p></div>`;}).join('')
+    :'<div class="dir neu"><span class="tag">EVEN</span><p>No direction stands out as lucky from here.</p></div>';
+  html+=worst.map(i=>{const g=names(i).filter(p=>WEIGHT[p]<0).map(p=>PTHEME[p]);return `<div class="dir neg"><span class="tag">HARDER</span><p><b>${cap(DIR8[i])}</b> is a harder direction${g.length?': '+g.join('; '):''}.</p></div>`;}).join('');
   const nl=nearLines(h.lat,h.lon),ng=nl.find(l=>WEIGHT[l.p]>0),nb=nl.find(l=>WEIGHT[l.p]<0&&l.p!=='Rahu'&&l.p!=='Ketu');
-  if(ng)html+=`<div class="dir pos"><span class="tag">NEAREST +</span><p><span style="color:${PCLR[ng.p]}">${GLYPH[ng.p]}</span> ${ng.p} ${ANAME[ng.a]}, ${kmTxt(ng.km)}${ng.km>=50?' to the '+dirOf(ng.brg):''}. ${cap(PTHEME[ng.p])} ${ATHEME[ng.a]}.</p></div>`;
-  if(nb)html+=`<div class="dir neg"><span class="tag">NEAREST −</span><p><span style="color:${PCLR[nb.p]}">${GLYPH[nb.p]}</span> ${nb.p} ${ANAME[nb.a]}, ${kmTxt(nb.km)}${nb.km>=50?' to the '+dirOf(nb.brg):''}.</p></div>`;
+  if(ng)html+=`<div class="dir pos"><span class="tag">CLOSEST LUCK</span><p>${ng.km<50?'Right where you live':kmTxt(ng.km)+' to the '+dirOf(ng.brg)}: ${PTHEME[ng.p]} ${ATHEME[ng.a]}.</p></div>`;
+  if(nb)html+=`<div class="dir neg"><span class="tag">CLOSEST CHALLENGE</span><p>${nb.km<50?'Right where you live':kmTxt(nb.km)+' to the '+dirOf(nb.brg)}: ${PTHEME[nb.p]} ${ATHEME[nb.a]}.</p></div>`;
   $('dirs').innerHTML=html;
-  $('homeCard').innerHTML=placeCard(h,cityLines(s,h.lat,h.lon),{sub:'Where you live'});
+  $('homeCard').innerHTML=placeCard(h,cityLines(s,h.lat,h.lon),{sub:'Where you live now'});
 }
 function drawPeople(){
   if(!ST)return;syncInputs();
